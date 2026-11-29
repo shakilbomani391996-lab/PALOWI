@@ -8,6 +8,7 @@ const navLinks = [
   { to: '/shop', label: 'Shop' },
   { to: '/collections', label: 'Collections' },
   { to: '/ecosystem', label: 'Ecosystem' },
+  { to: '/palowians', label: 'PALOWIANS' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -76,7 +77,7 @@ export function Navbar() {
             </div>
 
             {/* Zone 2: Single-line Primary Navigation (visible md and up) */}
-            <nav className="hidden md:flex items-center gap-5 lg:gap-8" aria-label="Primary">
+            <nav className="hidden md:flex items-center gap-4 lg:gap-7" aria-label="Primary">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.to}
@@ -128,7 +129,7 @@ export function Navbar() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search tees, hoodies, PALOWI Luxury, Life Frequency..."
+                  placeholder="Search Script tees, black, grey, shorts sets..."
                   aria-label="Search PALOWI catalogue"
                   autoFocus
                   className="w-full bg-transparent text-sm py-1.5 focus:outline-none placeholder:text-[#525252]/70"

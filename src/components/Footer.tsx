@@ -33,7 +33,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-medium text-neutral-400">Ecosystem</h3>
+            <h2 className="text-xs font-medium text-neutral-400">Ecosystem</h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/shop" className="hover:underline underline-offset-4">
@@ -48,6 +48,11 @@ export function Footer() {
               <li>
                 <Link to="/ecosystem" className="hover:underline underline-offset-4">
                   Talent &amp; Brands
+                </Link>
+              </li>
+              <li>
+                <Link to="/palowians" className="hover:underline underline-offset-4">
+                  PALOWIANS Community
                 </Link>
               </li>
               <li>
@@ -70,7 +75,7 @@ export function Footer() {
 
           {/* Collections */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-medium text-neutral-400">Collections</h3>
+            <h2 className="text-xs font-medium text-neutral-400">Collections</h2>
             <ul className="space-y-2.5 text-sm">
               {collections.map((col) => (
                 <li key={col.id}>
@@ -90,7 +95,7 @@ export function Footer() {
 
           {/* Direct Channels */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-medium text-neutral-400">Studio Channels</h3>
+            <h2 className="text-xs font-medium text-neutral-400">Studio Channels</h2>
             <ul className="space-y-3 text-sm">
               <li>
                 <a

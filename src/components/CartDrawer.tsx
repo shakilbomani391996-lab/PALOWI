@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -18,6 +18,17 @@ export function CartDrawer() {
 
   const [deliveryNote, setDeliveryNote] = useState('');
 
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsCartOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isCartOpen, setIsCartOpen]);
+
   if (!isCartOpen) return null;
 
   const whatsappUrl = buildWhatsAppOrderUrl(items, deliveryNote);
@@ -34,7 +45,7 @@ export function CartDrawer() {
         onClick={() => setIsCartOpen(false)}
       />
 
-      <aside className="relative w-full max-w-md bg-white h-full flex flex-col border-l border-[#0a0a0a] z-10">
+      <aside className="relative w-full max-w-md bg-white h-dvh flex flex-col border-l border-[#0a0a0a] z-10">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-[#e4e4e0]">
           <div className="flex items-center gap-2.5">
@@ -58,7 +69,7 @@ export function CartDrawer() {
               <ShoppingBag className="w-10 h-10 text-[#525252]/40 mb-4 stroke-[1.25]" />
               <p className="font-display text-lg font-semibold">Your bag is empty</p>
               <p className="text-sm text-[#525252] mt-2 max-w-xs leading-relaxed">
-                Explore the Script Collection, Life Frequency, and Most Relevant Brand drops.
+                Explore the Script Collection — heavyweight Palowi® script tees and matching fleece shorts sets.
               </p>
               <Link
                 to="/shop"
@@ -155,6 +166,7 @@ export function CartDrawer() {
               <input
                 id="bag-delivery-note"
                 type="text"
+                maxLength={200}
                 value={deliveryNote}
                 onChange={(e) => setDeliveryNote(e.target.value)}
                 placeholder="e.g. Mikocheni, Dar es Salaam or Arusha dispatch"

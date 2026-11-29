@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Product } from '../data/products';
+import { products, type Product } from '../data/products';
 
 export interface CartItem {
   key: string;
@@ -29,11 +29,58 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'palowi_bag_v1';
 
+function sanitizeStoredCart(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  const hydrated: CartItem[] = [];
+
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const candidate = entry as Record<string, unknown>;
+    if (typeof candidate.id !== 'string') continue;
+
+    const catalogueProduct = products.find((p) => p.id === candidate.id && p.inStock);
+    if (!catalogueProduct) continue;
+
+    const size =
+      typeof candidate.size === 'string' && catalogueProduct.sizes.includes(candidate.size)
+        ? candidate.size
+        : catalogueProduct.sizes[0];
+
+    const validColors = catalogueProduct.colors.map((c) => c.name);
+    const color =
+      typeof candidate.color === 'string' && validColors.includes(candidate.color)
+        ? candidate.color
+        : validColors[0];
+
+    const rawQty = Number(candidate.quantity);
+    const quantity = Number.isInteger(rawQty) ? Math.min(Math.max(rawQty, 1), 99) : 1;
+    const key = `${catalogueProduct.id}__${size}__${color}`;
+
+    if (hydrated.some((existing) => existing.key === key)) continue;
+
+    hydrated.push({
+      key,
+      id: catalogueProduct.id,
+      slug: catalogueProduct.slug,
+      name: catalogueProduct.name,
+      collectionName: catalogueProduct.collectionName,
+      priceTZS: catalogueProduct.priceTZS,
+      image: catalogueProduct.images[0] || '',
+      size,
+      color,
+      quantity,
+    });
+  }
+
+  return hydrated;
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as CartItem[]) : [];
+      if (!saved) return [];
+      return sanitizeStoredCart(JSON.parse(saved));
     } catch {
       return [];
     }

@@ -95,19 +95,16 @@ export function ProductDetailPage() {
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs text-[#525252] mb-8"
+        className="flex flex-wrap items-center gap-2 text-xs text-[#525252] mb-8"
       >
         <Link to="/shop" className="hover:text-[#0a0a0a]">
           Shop
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link
-          to={`/shop?collection=${product.collectionId}`}
-          className="hover:text-[#0a0a0a]"
-        >
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <Link to="/collections" className="hover:text-[#0a0a0a]">
           {product.collectionName}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
         <span className="text-[#0a0a0a] truncate">{product.name}</span>
       </nav>
 
@@ -202,13 +199,14 @@ export function ProductDetailPage() {
               <span className="font-medium text-[#525252]">Colour</span>
               <span className="font-medium text-[#0a0a0a]">{selectedColor}</span>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3" role="group" aria-label="Select colour">
               {product.colors.map((color) => {
                 const isSelected = selectedColor === color.name;
                 return (
                   <button
                     key={color.name}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedColor(color.name)}
                     className={`inline-flex items-center gap-2.5 px-4 py-2.5 border text-xs font-medium transition-colors whitespace-nowrap ${
                       isSelected
@@ -241,13 +239,14 @@ export function ProductDetailPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-5 gap-2" role="group" aria-label="Select size">
               {product.sizes.map((size) => {
                 const isSelected = selectedSize === size;
                 return (
                   <button
                     key={size}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedSize(size)}
                     className={`py-2.5 font-mono text-xs border transition-colors whitespace-nowrap ${
                       isSelected
@@ -282,6 +281,9 @@ export function ProductDetailPage() {
                   <span>XL</span>
                   <span>130 cm</span>
                   <span>77 cm</span>
+                  <span>XXL</span>
+                  <span>136 cm</span>
+                  <span>80 cm</span>
                 </div>
               </div>
             )}

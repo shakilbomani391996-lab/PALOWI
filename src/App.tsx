@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { EcosystemPage } from './pages/EcosystemPage';
+import { PalowiansPage } from './pages/PalowiansPage';
 import { ArtistProfilePage } from './pages/ArtistProfilePage';
 import { AboutPage } from './pages/AboutPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/shop" element={<ShopPage />} />
               <Route path="/collections" element={<CollectionsPage />} />
               <Route path="/ecosystem" element={<EcosystemPage />} />
+              <Route path="/palowians" element={<PalowiansPage />} />
               <Route path="/artists/:slug" element={<ArtistProfilePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/product/:slug" element={<ProductDetailPage />} />

@@ -20,7 +20,7 @@ export function CollectionsPage() {
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-20">
       {/* Header */}
       <div className="max-w-3xl pb-12 border-b border-[#e4e4e0]">
-        <p className="text-xs font-medium text-[#b8964c]">
+        <p className="text-xs font-medium text-[#826528]">
           Currently Available Release · Dar es Salaam Studio
         </p>
         <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mt-3 tracking-tight text-balance">
@@ -134,7 +134,7 @@ export function CollectionsPage() {
       </section>
 
       {/* Upcoming Roadmap Lines (Clearly marked Not Yet Released) */}
-      <section className="pt-16">
+      <section id="upcoming-drops" className="pt-16 scroll-mt-20">
         <div className="max-w-2xl pb-8 border-b border-[#e4e4e0]">
           <p className="text-xs font-medium text-[#525252]">
             Future Drops · Not Yet Available
@@ -161,7 +161,7 @@ export function CollectionsPage() {
                 </h3>
                 <p className="text-xs text-[#525252] leading-relaxed">{col.tagline}</p>
               </div>
-              <p className="text-[11px] font-medium text-[#b8964c] pt-2 border-t border-[#e4e4e0]">
+              <p className="text-[11px] font-medium text-[#826528] pt-2 border-t border-[#e4e4e0]">
                 {col.status}
               </p>
             </div>

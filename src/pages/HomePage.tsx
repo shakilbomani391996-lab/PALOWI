@@ -135,7 +135,7 @@ export function HomePage() {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#e4e4e0]">
           <div>
-            <p className="text-xs font-medium text-[#b8964c]">
+            <p className="text-xs font-medium text-[#826528]">
               Only Collection Available Right Now
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5 text-balance">
@@ -229,12 +229,20 @@ export function HomePage() {
                   </span>
                 ))}
               </div>
-              <Link
-                to="/ecosystem"
-                className="inline-flex items-center gap-2 bg-white text-[#0a0a0a] text-xs font-medium px-7 py-3.5 hover:bg-[#f5f2eb] transition-colors whitespace-nowrap"
-              >
-                Explore Management &amp; Roster <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/ecosystem"
+                  className="inline-flex items-center gap-2 bg-white text-[#0a0a0a] text-xs font-medium px-7 py-3.5 hover:bg-[#f5f2eb] transition-colors whitespace-nowrap"
+                >
+                  Explore Management &amp; Roster <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/palowians"
+                  className="inline-flex items-center gap-2 border border-white/40 text-white text-xs font-medium px-6 py-3.5 hover:border-white transition-colors whitespace-nowrap"
+                >
+                  PALOWIANS Community
+                </Link>
+              </div>
             </div>
           </div>
 

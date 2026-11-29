@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Music } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
@@ -17,13 +17,23 @@ export function EcosystemPage() {
   const [applicantName, setApplicantName] = useState('');
   const [portfolioOrHandle, setPortfolioOrHandle] = useState('');
   const [brief, setBrief] = useState('');
+  const [briefError, setBriefError] = useState('');
 
   const featuredArtist = roster[0];
 
-  const composedBrief = `Hello PALOWI Management Desk,\n\nDivision: ${selectedDivision}\nName / Brand: ${applicantName || 'Not specified'}\nInstagram / Link: ${portfolioOrHandle || 'Not specified'}\n\nProject / Representation Brief:\n${brief || 'Looking to connect with PALOWI Ecosystem Management.'}`;
+  const composedBrief = `Hello PALOWI Management Desk,\n\nDivision: ${selectedDivision}\nName / Brand: ${applicantName.trim() || 'Not specified'}\nInstagram / Link: ${portfolioOrHandle.trim() || 'Not specified'}\n\nProject / Representation Brief:\n${brief.trim()}`;
 
   const whatsappUrl = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(composedBrief)}`;
   const emailUrl = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(`[PALOWI Ecosystem] ${selectedDivision}`)}&body=${encodeURIComponent(composedBrief)}`;
+
+  const handleBriefSend = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!applicantName.trim() || !brief.trim()) {
+      e.preventDefault();
+      setBriefError('Please enter your name/brand and a short project brief before sending.');
+      return;
+    }
+    setBriefError('');
+  };
 
   return (
     <div>
@@ -64,7 +74,7 @@ export function EcosystemPage() {
                   Partner With Us <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
-                  to="/shop?collection=special-drops"
+                  to="/collections#upcoming-drops"
                   className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
                 >
                   Special Drops
@@ -100,7 +110,7 @@ export function EcosystemPage() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#0a0a0a]/15">
               <div>
-                <p className="text-xs font-medium text-[#b8964c]">
+                <p className="text-xs font-medium text-[#826528]">
                   {featuredArtist.rosterNumber}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5">
@@ -216,7 +226,7 @@ export function EcosystemPage() {
                   <span className="font-mono text-xs tabular-nums text-[#525252]">
                     {division.index}. Division
                   </span>
-                  <span className="text-xs font-medium text-[#b8964c]">
+                  <span className="text-xs font-medium text-[#826528]">
                     PALOWI Management
                   </span>
                 </div>
@@ -315,7 +325,11 @@ export function EcosystemPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 border border-[#e4e4e0] p-6 sm:p-8 space-y-5 bg-white">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            noValidate
+            className="lg:col-span-7 border border-[#e4e4e0] p-6 sm:p-8 space-y-5 bg-white"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
@@ -346,13 +360,18 @@ export function EcosystemPage() {
                   htmlFor="eco-name"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Name / Artist / Brand
+                  Name / Artist / Brand *
                 </label>
                 <input
                   id="eco-name"
                   type="text"
+                  required
+                  maxLength={100}
                   value={applicantName}
-                  onChange={(e) => setApplicantName(e.target.value)}
+                  onChange={(e) => {
+                    setApplicantName(e.target.value);
+                    if (briefError) setBriefError('');
+                  }}
                   placeholder="Your name or project"
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
@@ -369,6 +388,7 @@ export function EcosystemPage() {
               <input
                 id="eco-handle"
                 type="text"
+                maxLength={150}
                 value={portfolioOrHandle}
                 onChange={(e) => setPortfolioOrHandle(e.target.value)}
                 placeholder="@handle or link"
@@ -381,23 +401,35 @@ export function EcosystemPage() {
                 htmlFor="eco-brief"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Brief / Goals
+                Brief / Goals *
               </label>
               <textarea
                 id="eco-brief"
                 rows={4}
+                required
+                maxLength={1000}
                 value={brief}
-                onChange={(e) => setBrief(e.target.value)}
+                onChange={(e) => {
+                  setBrief(e.target.value);
+                  if (briefError) setBriefError('');
+                }}
                 placeholder="Share your upcoming release, campaign, sponsorship goals, or collaboration idea..."
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
+
+            {briefError && (
+              <p role="alert" className="text-xs font-medium text-red-700">
+                {briefError}
+              </p>
+            )}
 
             <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleBriefSend}
                 className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -405,13 +437,14 @@ export function EcosystemPage() {
               </a>
               <a
                 href={emailUrl}
+                onClick={handleBriefSend}
                 className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
                 Send via Email
               </a>
             </div>
-          </div>
+          </form>
         </div>
       </section>
     </div>

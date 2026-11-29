@@ -81,7 +81,7 @@ export function ShopPage() {
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
       {/* Header */}
       <div className="pb-10 border-b border-[#e4e4e0]">
-        <p className="text-xs font-medium text-[#b8964c]">
+        <p className="text-xs font-medium text-[#826528]">
           Active Collection · {activeCollection.name} (Only Line Currently Available)
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mt-2">
@@ -183,6 +183,7 @@ export function ShopPage() {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`text-xs font-medium px-3.5 py-2 border transition-colors whitespace-nowrap shrink-0 ${
                   selectedCategory === cat

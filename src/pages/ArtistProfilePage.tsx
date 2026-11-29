@@ -59,10 +59,10 @@ export function ArtistProfilePage() {
             Back to PALOWI Ecosystem
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-            {/* Portrait */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Portrait (Landscape 16:10 to match original photography without cropping) */}
             <div className="lg:col-span-5">
-              <div className="aspect-[4/5] lg:h-full bg-[#0a0a0a] border border-[#e4e4e0] overflow-hidden relative">
+              <div className="aspect-[16/10] bg-[#0a0a0a] border border-[#e4e4e0] overflow-hidden relative">
                 <EditorialImage
                   src={artist.portraitImage}
                   alt={`${artist.stageName} (${artist.fullName}) official artist portrait`}
@@ -75,7 +75,7 @@ export function ArtistProfilePage() {
             {/* Identity & Quick Links */}
             <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
               <div className="space-y-5">
-                <p className="text-xs font-medium text-[#b8964c]">
+                <p className="text-xs font-medium text-[#826528]">
                   {artist.rosterNumber} · {artist.division}
                 </p>
 
@@ -160,9 +160,10 @@ export function ArtistProfilePage() {
                 Artist Biography
               </h2>
 
-              <div className="inline-flex border border-[#0a0a0a]/20 bg-white p-0.5">
+              <div className="inline-flex border border-[#0a0a0a]/20 bg-white p-0.5" role="group" aria-label="Biography format">
                 <button
                   type="button"
+                  aria-pressed={bioMode === 'official'}
                   onClick={() => setBioMode('official')}
                   className={`px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     bioMode === 'official'
@@ -174,6 +175,7 @@ export function ArtistProfilePage() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={bioMode === 'short'}
                   onClick={() => setBioMode('short')}
                   className={`px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     bioMode === 'short'
@@ -197,7 +199,7 @@ export function ArtistProfilePage() {
             )}
 
             <div className="bg-white border border-[#e4e4e0] p-6 space-y-2">
-              <p className="text-xs font-semibold text-[#b8964c]">Audience Promise</p>
+              <p className="text-xs font-semibold text-[#826528]">Audience Promise</p>
               <p className="text-sm text-[#0a0a0a] leading-relaxed">
                 {artist.audiencePromise}
               </p>
@@ -263,7 +265,7 @@ export function ArtistProfilePage() {
                       className={`font-medium ${
                         project.status === 'Released'
                           ? 'text-[#0a0a0a]'
-                          : 'text-[#b8964c]'
+                          : 'text-[#826528]'
                       }`}
                     >
                       {project.status}
@@ -398,7 +400,7 @@ export function ArtistProfilePage() {
 
           <div className="lg:col-span-6 bg-white border border-[#e4e4e0] p-8 flex flex-col justify-between space-y-8">
             <div className="space-y-5">
-              <p className="text-xs font-medium text-[#b8964c]">
+              <p className="text-xs font-medium text-[#826528]">
                 Press, Bookings &amp; Partnerships
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold">

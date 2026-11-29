@@ -67,7 +67,7 @@ export function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white border border-[#e4e4e0] p-8 space-y-3">
                 <span className="font-display text-4xl font-bold block">PA</span>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b8964c]">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#826528]">
                   Passion
                 </h2>
                 <p className="text-sm text-[#525252] leading-relaxed">
@@ -77,7 +77,7 @@ export function AboutPage() {
               </div>
               <div className="bg-white border border-[#e4e4e0] p-8 space-y-3">
                 <span className="font-display text-4xl font-bold block">LO</span>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b8964c]">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#826528]">
                   Love
                 </h2>
                 <p className="text-sm text-[#525252] leading-relaxed">
@@ -87,7 +87,7 @@ export function AboutPage() {
               </div>
               <div className="bg-white border border-[#e4e4e0] p-8 space-y-3">
                 <span className="font-display text-4xl font-bold block">WI</span>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b8964c]">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#826528]">
                   Wisdom
                 </h2>
                 <p className="text-sm text-[#525252] leading-relaxed">

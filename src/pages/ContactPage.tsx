@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -20,6 +20,7 @@ export function ContactPage() {
   const [name, setName] = useState('');
   const [topic, setTopic] = useState('Order & Sizing');
   const [message, setMessage] = useState('');
+  const [formError, setFormError] = useState('');
 
   const handleCopy = async (text: string, field: string) => {
     try {
@@ -31,10 +32,19 @@ export function ContactPage() {
     }
   };
 
-  const composedText = `Hello PALOWI Studio,\n\nName: ${name || 'Guest'}\nTopic: ${topic}\n\n${message || 'I would like to connect with PALOWI.'}`;
+  const composedText = `Hello PALOWI Studio,\n\nName: ${name.trim() || 'Guest'}\nTopic: ${topic}\n\n${message.trim()}`;
 
   const whatsappDirect = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(composedText)}`;
   const mailtoDirect = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(`[PALOWI] ${topic}`)}&body=${encodeURIComponent(composedText)}`;
+
+  const handleComposerSend = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!message.trim()) {
+      e.preventDefault();
+      setFormError('Please enter your message before launching WhatsApp or Email.');
+      return;
+    }
+    setFormError('');
+  };
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-20">
@@ -164,7 +174,11 @@ export function ContactPage() {
             in WhatsApp or your email app.
           </p>
 
-          <div className="space-y-4">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            noValidate
+            className="space-y-4"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
@@ -176,9 +190,10 @@ export function ContactPage() {
                 <input
                   id="contact-name"
                   type="text"
+                  maxLength={100}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Amani Juma"
+                  placeholder="Your name"
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
               </div>
@@ -216,23 +231,35 @@ export function ContactPage() {
                 htmlFor="contact-message"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Message
+                Message *
               </label>
               <textarea
                 id="contact-message"
                 rows={4}
+                required
+                maxLength={1000}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (formError) setFormError('');
+                }}
                 placeholder="Tell us the garment, size, or talent/brand collaboration details..."
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
+
+            {formError && (
+              <p role="alert" className="text-xs font-medium text-red-700">
+                {formError}
+              </p>
+            )}
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={whatsappDirect}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleComposerSend}
                 className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -240,13 +267,17 @@ export function ContactPage() {
               </a>
               <a
                 href={mailtoDirect}
+                onClick={handleComposerSend}
                 className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
                 Open in Email App
               </a>
             </div>
-          </div>
+            <span className="sr-only" aria-live="polite">
+              {copiedField ? `${copiedField} copied to clipboard` : ''}
+            </span>
+          </form>
         </div>
 
         <div className="lg:col-span-5 bg-[#f5f2eb] border border-[#e4e4e0] p-8 space-y-6 self-start">
