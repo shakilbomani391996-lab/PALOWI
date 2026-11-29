@@ -1,11 +1,15 @@
-<div align="center">
+# PALOWI — Official Storefront
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Independent Tanzanian creative & lifestyle streetwear brand established in 2021.  
+**Passion · Love · Wisdom** — *Stay True, Stay You.* — *JIVIKE UPALOWI.*
 
-  <h1>Built with AI Studio</h2>
+## Updating Brand Info & Product Catalogue (No Coding Experience Needed)
+- **WhatsApp number, Email, Instagram:** Edit `src/data/brandConfig.ts`
+- **Collections (Script Collection, Life Frequency, Most Relevant Brand):** Edit `src/data/collections.ts`
+- **Products (names, TZS prices, sizes, colours, photos):** Edit `src/data/products.ts`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Local Development & Deployment
+- `npm install`
+- `npm run dev` (starts on port 3000)
+- `npm run build` (builds production assets to `dist/`)
+- Ready for **GitHub** backup and **Netlify** auto-deployment (`netlify.toml` + `public/_redirects`).

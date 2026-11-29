@@ -1,0 +1,6 @@
+{
+  "name": "PALOWI",
+  "description": "Independent Tanzanian creative and lifestyle streetwear brand established in 2021. Passion, Love and Wisdom. Stay True, Stay You.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
