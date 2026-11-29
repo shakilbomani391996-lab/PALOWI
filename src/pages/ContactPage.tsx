@@ -287,7 +287,7 @@ export function ContactPage() {
           <div className="space-y-4 text-sm text-[#525252] leading-relaxed">
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                Dar es Salaam Delivery
+                Around Dar es Salaam — TZS 3,000
               </p>
               <p className="mt-1">
                 Same-day or next-day rider dispatch across Dar es Salaam once your order
@@ -296,11 +296,11 @@ export function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                East Africa &amp; Global Shipping
+                Outside Dar es Salaam — TZS 10,000
               </p>
               <p className="mt-1">
-                Reliable parcel dispatch to Arusha, Mwanza, Dodoma, Zanzibar, across East
-                Africa, and international destinations.
+                Reliable parcel dispatch to Arusha, Mwanza, Dodoma, Zanzibar, and across
+                regions outside Dar es Salaam.
               </p>
             </div>
             <div>

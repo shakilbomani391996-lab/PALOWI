@@ -175,4 +175,23 @@ export const brandConfig = {
     studioLocation: 'Dar es Salaam, Tanzania',
     studioHours: 'Mon – Sat · 09:00 – 18:00 EAT',
   },
+  deliveryZones: [
+    {
+      id: 'dar' as const,
+      label: 'Around Dar es Salaam',
+      shortLabel: 'Dar es Salaam',
+      feeTZS: 3000,
+      etaNote: 'Same-day / next-day rider dispatch',
+    },
+    {
+      id: 'outside-dar' as const,
+      label: 'Outside Dar es Salaam',
+      shortLabel: 'Outside Dar',
+      feeTZS: 10000,
+      etaNote: 'Regional courier dispatch',
+    },
+  ],
 } as const;
+
+export type DeliveryZoneId = (typeof brandConfig.deliveryZones)[number]['id'];
+

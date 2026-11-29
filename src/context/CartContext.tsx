@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { brandConfig, type DeliveryZoneId } from '../data/brandConfig';
 import { products, type Product } from '../data/products';
 
 export interface CartItem {
@@ -14,6 +15,8 @@ export interface CartItem {
   quantity: number;
 }
 
+type DeliveryZone = (typeof brandConfig.deliveryZones)[number];
+
 interface CartContextValue {
   items: CartItem[];
   isCartOpen: boolean;
@@ -24,10 +27,16 @@ interface CartContextValue {
   clearCart: () => void;
   itemCount: number;
   subtotalTZS: number;
+  deliveryZoneId: DeliveryZoneId;
+  setDeliveryZoneId: (zoneId: DeliveryZoneId) => void;
+  deliveryZone: DeliveryZone;
+  deliveryFeeTZS: number;
+  totalWithDeliveryTZS: number;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = 'palowi_bag_v1';
+const ZONE_STORAGE_KEY = 'palowi_delivery_zone_v1';
 
 function sanitizeStoredCart(raw: unknown): CartItem[] {
   if (!Array.isArray(raw)) return [];
@@ -88,6 +97,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
 
+  const [deliveryZoneId, setDeliveryZoneId] = useState<DeliveryZoneId>(() => {
+    try {
+      const savedZone = localStorage.getItem(ZONE_STORAGE_KEY);
+      if (savedZone === 'dar' || savedZone === 'outside-dar') {
+        return savedZone;
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    return 'dar';
+  });
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -95,6 +116,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Ignore storage quota errors in restricted browsing modes
     }
   }, [items]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ZONE_STORAGE_KEY, deliveryZoneId);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [deliveryZoneId]);
 
   const addItem = (product: Product, size: string, color: string, quantity = 1) => {
     const key = `${product.id}__${size}__${color}`;
@@ -143,14 +172,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = () => setItems([]);
 
+  const deliveryZone = useMemo(
+    () =>
+      brandConfig.deliveryZones.find((z) => z.id === deliveryZoneId) ||
+      brandConfig.deliveryZones[0],
+    [deliveryZoneId]
+  );
+
   const summary = useMemo(() => {
     const count = items.reduce((acc, item) => acc + item.quantity, 0);
     const subtotal = items.reduce(
       (acc, item) => acc + item.priceTZS * item.quantity,
       0
     );
-    return { count, subtotal };
-  }, [items]);
+    const deliveryFee = items.length > 0 ? deliveryZone.feeTZS : 0;
+    return {
+      count,
+      subtotal,
+      deliveryFee,
+      totalWithDelivery: subtotal + deliveryFee,
+    };
+  }, [items, deliveryZone]);
 
   return (
     <CartContext.Provider
@@ -164,6 +206,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
         clearCart,
         itemCount: summary.count,
         subtotalTZS: summary.subtotal,
+        deliveryZoneId,
+        setDeliveryZoneId,
+        deliveryZone,
+        deliveryFeeTZS: summary.deliveryFee,
+        totalWithDeliveryTZS: summary.totalWithDelivery,
       }}
     >
       {children}
