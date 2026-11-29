@@ -104,7 +104,8 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
                 >
-                  WhatsApp Direct <ArrowUpRight className="w-3.5 h-3.5" />
+                  WhatsApp ({brandConfig.contact.whatsappDisplay}){' '}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
               <li>

@@ -74,7 +74,12 @@ export function ContactPage() {
               management consultations.
             </p>
             <p className="font-mono text-xs text-[#0a0a0a] pt-1 tabular-nums">
-              {brandConfig.contact.whatsappDisplay}
+              <a
+                href={`tel:+${brandConfig.contact.whatsappNumber}`}
+                className="hover:underline underline-offset-4"
+              >
+                {brandConfig.contact.whatsappDisplay}
+              </a>
             </p>
           </div>
           <div className="flex items-center gap-3">

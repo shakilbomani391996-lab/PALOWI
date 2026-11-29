@@ -166,12 +166,11 @@ export const brandConfig = {
     },
   ] as EcosystemDivision[],
   contact: {
-    // Replace with your active WhatsApp number in international format without '+' or spaces
-    whatsappNumber: '255712345678',
-    whatsappDisplay: '+255 712 345 678',
-    email: 'hello@palowi.co.tz',
+    whatsappNumber: '255769878212',
+    whatsappDisplay: '0769878212',
+    email: 'Hello@palowi.co.tz',
     instagramHandle: '@palowispace_',
-    instagramUrl: 'https://instagram.com/palowispace_',
+    instagramUrl: 'https://www.instagram.com/palowispace_/',
     studioLocation: 'Dar es Salaam, Tanzania',
     studioHours: 'Mon – Sat · 09:00 – 18:00 EAT',
   },
