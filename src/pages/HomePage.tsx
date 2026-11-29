@@ -6,6 +6,7 @@ import { products } from '../data/products';
 import { roster } from '../data/roster';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
+import { HomeHeroSlideshow } from '../components/HomeHeroSlideshow';
 import { ProductCard } from '../components/ProductCard';
 import { WaveformMark } from '../components/WaveformMark';
 
@@ -28,91 +29,70 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. Asymmetric Flagship Hero */}
       <section className="border-b border-[#0a0a0a]/15">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Editorial Copy Column */}
-          <div className="lg:col-span-6 px-4 sm:px-6 lg:px-12 py-14 sm:py-20 lg:py-24 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#0a0a0a]/15">
-            <div>
-              <p className="text-xs font-medium tracking-[0.04em] text-[#525252] mb-6">
-                Dar es Salaam, Tanzania · Est. 2021 · Streetwear &amp; Talent Management
-              </p>
-
-              <h1
-                className="font-display font-bold tracking-tight leading-[0.96] text-[#0a0a0a] text-balance"
-                style={{ fontSize: 'clamp(2.5rem, 4.3vw, 4.15rem)' }}
-              >
-                Life goes up.
-                <br />
-                Life goes down.
-                <br />
-                Stay PALOWI.
-              </h1>
-
-              <p className="mt-6 text-base text-[#525252] max-w-md leading-relaxed">
-                Built on{' '}
-                <strong className="text-[#0a0a0a] font-semibold">
-                  Passion, Love, and Wisdom
-                </strong>
-                . An independent Tanzanian cultural house uniting our active{' '}
-                <strong className="text-[#0a0a0a] font-semibold">
-                  Script Collection
-                </strong>{' '}
-                with representation for{' '}
-                <strong className="text-[#0a0a0a] font-semibold">
-                  Artists, Creatives, Brands, and Athletes
-                </strong>
-                .
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/shop"
-                  className="inline-flex items-center gap-2.5 bg-[#0a0a0a] text-white text-xs font-medium px-8 py-4 hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
-                >
-                  Shop Script Collection
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/ecosystem"
-                  className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-7 py-4 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap shrink-0"
-                >
-                  Explore Ecosystem
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-12 pt-6 border-t border-[#e4e4e0] flex flex-wrap items-center justify-between gap-4 text-xs text-[#525252]">
-              <span>Stay True, Stay You · JIVIKE UPALOWI</span>
-              <Link
-                to="/about"
-                className="font-medium text-[#0a0a0a] hover:underline underline-offset-4 whitespace-nowrap"
-              >
-                Brand Bible v2.0
-              </Link>
-            </div>
-          </div>
-
-          {/* Editorial Photography Column (Real Script Collection Vinyl Listening Scene) */}
-          <div className="lg:col-span-6 relative min-h-[440px] sm:min-h-[560px] lg:min-h-[660px] bg-[#f7f7f5] overflow-hidden">
-            <EditorialImage
-              src="/assets/aistudio/Palowi_Shirt_Vinyl_Listening_Scene_5a346b3e.png"
-              alt="PALOWI Script Collection vinyl listening editorial lookbook"
-              loading="eager"
-              className="w-full h-full lg:h-full object-cover object-center"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white pointer-events-none">
+        <div className="relative isolate overflow-hidden bg-[#151515] text-white">
+          <div className="relative mx-auto max-w-[1440px] lg:min-h-[660px]">
+            <div className="relative z-10 flex flex-col justify-between px-4 pt-[clamp(19.75rem,94vw,31rem)] pb-10 sm:px-6 lg:min-h-[660px] lg:w-1/2 lg:px-12 lg:py-24">
               <div>
-                <p className="text-xs text-[#b8964c] font-medium">Available Now</p>
-                <p className="font-display text-lg font-semibold mt-0.5">
-                  Script Collection · Studio Drop
+                <p className="text-xs font-medium tracking-[0.04em] text-neutral-200 mb-6">
+                  Dar es Salaam, Tanzania · Est. 2021 · Streetwear &amp; Talent Management
                 </p>
+
+                <h1
+                  className="font-display font-bold tracking-tight leading-[0.96] text-balance"
+                  style={{ fontSize: 'clamp(2.5rem, 4.3vw, 4.15rem)' }}
+                >
+                  Life goes up.
+                  <br />
+                  Life goes down.
+                  <br />
+                  Stay PALOWI.
+                </h1>
+
+                <p className="mt-6 text-base text-neutral-200 max-w-md leading-relaxed">
+                  Built on{' '}
+                  <strong className="text-white font-semibold">
+                    Passion, Love, and Wisdom
+                  </strong>
+                  . An independent Tanzanian cultural house uniting our active{' '}
+                  <strong className="text-white font-semibold">
+                    Script Collection
+                  </strong>{' '}
+                  with representation for{' '}
+                  <strong className="text-white font-semibold">
+                    Artists, Creatives, Brands, and Athletes
+                  </strong>
+                  .
+                </p>
+
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <Link
+                    to="/shop"
+                    className="inline-flex items-center gap-2.5 bg-white text-[#151515] text-xs font-medium px-8 py-4 hover:bg-[#f5f2eb] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-white"
+                  >
+                    Shop Script Collection
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/ecosystem"
+                    className="inline-flex items-center gap-2 border border-white/65 text-white text-xs font-medium px-7 py-4 hover:bg-white/15 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-white"
+                  >
+                    Explore Ecosystem
+                  </Link>
+                </div>
               </div>
-              <span className="font-mono text-xs tabular-nums text-neutral-200">
-                Est. 2021
-              </span>
+
+              <div className="mt-12 pt-6 border-t border-white/25 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-200">
+                <span>Stay True, Stay You · JIVIKE UPALOWI</span>
+                <Link
+                  to="/about"
+                  className="font-medium text-white hover:underline underline-offset-4 whitespace-nowrap focus-visible:outline-white"
+                >
+                  Brand Bible v2.0
+                </Link>
+              </div>
             </div>
+            <HomeHeroSlideshow />
           </div>
         </div>
 
