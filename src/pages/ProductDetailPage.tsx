@@ -9,6 +9,7 @@ import {
   Plus,
   Ruler,
 } from 'lucide-react';
+import { brandConfig } from '../data/brandConfig';
 import { getProductBySlug, products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -20,7 +21,7 @@ import { ProductCard } from '../components/ProductCard';
 export function ProductDetailPage() {
   const { slug } = useParams();
   const product = getProductBySlug(slug);
-  const { addItem } = useCart();
+  const { addItem, deliveryZoneId, setDeliveryZoneId, deliveryZone } = useCart();
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState('');
@@ -85,7 +86,11 @@ export function ProductDetailPage() {
     product,
     selectedSize,
     selectedColor,
-    quantity
+    quantity,
+    {
+      label: deliveryZone.label,
+      feeTZS: deliveryZone.feeTZS,
+    }
   );
 
   const activeSlide = product.gallery[activeSlideIndex] || product.gallery[0];
@@ -289,8 +294,8 @@ export function ProductDetailPage() {
             )}
           </div>
 
-          {/* Quantity & Action Buttons */}
-          <div className="py-6 space-y-4">
+          {/* Quantity, Delivery Zone & Action Buttons */}
+          <div className="py-6 space-y-5">
             <div className="flex items-center gap-4">
               <span className="text-xs font-medium text-[#525252]">Quantity</span>
               <div className="inline-flex items-center border border-[#e4e4e0]">
@@ -316,7 +321,47 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div>
+              <div className="flex items-center justify-between mb-2 text-xs">
+                <span className="font-medium text-[#525252]">Delivery Zone</span>
+                <span className="font-mono text-[#0a0a0a] tabular-nums">
+                  +{formatTZS(deliveryZone.feeTZS)}
+                </span>
+              </div>
+              <div
+                className="grid grid-cols-2 gap-2"
+                role="group"
+                aria-label="Select delivery zone"
+              >
+                {brandConfig.deliveryZones.map((zone) => {
+                  const isSelected = deliveryZoneId === zone.id;
+                  return (
+                    <button
+                      key={zone.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => setDeliveryZoneId(zone.id)}
+                      className={`text-left px-3.5 py-2.5 border transition-colors ${
+                        isSelected
+                          ? 'bg-[#0a0a0a] text-white border-[#0a0a0a]'
+                          : 'bg-white text-[#0a0a0a] border-[#e4e4e0] hover:border-[#0a0a0a]'
+                      }`}
+                    >
+                      <span className="block text-xs font-medium">{zone.shortLabel}</span>
+                      <span
+                        className={`block font-mono text-[11px] tabular-nums mt-0.5 ${
+                          isSelected ? 'text-neutral-300' : 'text-[#525252]'
+                        }`}
+                      >
+                        {formatTZS(zone.feeTZS)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
                 onClick={handleAddToBag}
@@ -411,8 +456,11 @@ export function ProductDetailPage() {
               {openSection === 'delivery' && (
                 <p className="pb-4 text-sm text-[#525252] leading-relaxed">
                   Every order is personally confirmed by the PALOWI studio via WhatsApp
-                  prior to dispatch. Same-day or next-day rider delivery in Dar es Salaam,
-                  with courier dispatch across Tanzania and East Africa.
+                  prior to dispatch. Delivery is{' '}
+                  <strong className="text-[#0a0a0a]">TZS 3,000</strong> around Dar es
+                  Salaam (same-day or next-day rider) and{' '}
+                  <strong className="text-[#0a0a0a]">TZS 10,000</strong> outside Dar es
+                  Salaam via regional courier dispatch.
                 </p>
               )}
             </div>
