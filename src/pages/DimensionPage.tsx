@@ -1,40 +1,60 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { getDimensionBySlug, palowiDimensions } from '../data/dimensions';
+import {
+  getDimensionBySlug,
+  palowiDimensions,
+  type PalowiDimension,
+} from '../data/dimensions';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
 import { WaveformMark } from '../components/WaveformMark';
 
+function localizeStatus(status: PalowiDimension['phaseStatus'], isSw: boolean): string {
+  if (!isSw) return status;
+  if (status === 'Active') return 'Inafanya Kazi';
+  if (status === 'In Development') return 'Inaandaliwa';
+  return 'Hati ya Msingi';
+}
+
 export function DimensionPage() {
   const { slug } = useParams();
+  const { isSw, t } = useLanguage();
   const dimension = getDimensionBySlug(slug);
 
   useDocumentTitle(
     dimension
       ? `${dimension.title} – PALOWI® Digital Universe`
-      : 'Dimension Not Found – PALOWI®',
+      : t('Dimension Not Found – PALOWI®', 'Nyanja Haijapatikana – PALOWI®'),
     dimension
       ? `${dimension.summary} ${dimension.tagline}`
-      : 'Explore the eight dimensions of PALOWI® Digital Universe.'
+      : t(
+          'Explore the eight dimensions of PALOWI® Digital Universe.',
+          'Gundua nyanja nane za PALOWI® Digital Universe.'
+        )
   );
 
   if (!dimension) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-28 text-center">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-          404 · PALOWI® Dimensions
+          404 · PALOWI®
         </p>
         <h1 className="font-display text-4xl font-bold mt-3">
-          Dimension not found
+          {t('Dimension not found', 'Nyanja haijapatikana')}
         </h1>
         <p className="text-sm text-[#4a4a52] mt-4">
-          Explore all eight official dimensions of the PALOWI Digital Universe.
+          {t(
+            'Explore all eight official dimensions of the PALOWI Digital Universe.',
+            'Gundua nyanja nane rasmi za PALOWI Digital Universe.'
+          )}
         </p>
         <Link
           to="/dimensions"
           className="inline-flex items-center gap-2 mt-8 bg-[#050506] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors"
         >
-          View All Eight Dimensions <ArrowRight className="w-4 h-4" />
+          {t('View All Eight Dimensions', 'Tazama Nyanja Zote Nane')}{' '}
+          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     );
@@ -55,13 +75,14 @@ export function DimensionPage() {
             className="inline-flex items-center gap-2 text-xs font-medium text-[#4a4a52] hover:text-[#050506] transition-colors mb-8"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            All Eight Dimensions
+            {t('All Eight Dimensions', 'Nyanja Zote Nane')}
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-8 space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff] tabular-nums">
-                Dimension {dimension.index} / 08 · {dimension.phaseStatus}
+                {t('Dimension', 'Nyanja')} {dimension.index} / 08 ·{' '}
+                {localizeStatus(dimension.phaseStatus, isSw)}
               </p>
               <h1
                 className="font-display font-bold tracking-tight leading-[0.95] text-balance"
@@ -113,7 +134,7 @@ export function DimensionPage() {
 
             <div className="pt-8 border-t border-[#e4e4e7]">
               <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#4a4a52] mb-6">
-                Core Disciplines
+                {t('Core Disciplines', 'Taaluma Kuu')}
               </h2>
               <ul className="divide-y divide-[#e4e4e7] border-y border-[#e4e4e7]">
                 {dimension.disciplines.map((item, idx) => (
@@ -135,35 +156,35 @@ export function DimensionPage() {
           <aside className="lg:col-span-5 space-y-8">
             <div className="border-t-2 border-[#050506] pt-6">
               <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-[#4a4a52] mb-5">
-                Dimension Record
+                {t('Dimension Record', 'Kumbukumbu ya Nyanja')}
               </h2>
               <dl className="divide-y divide-[#e4e4e7] text-sm">
                 <div className="py-3.5 flex justify-between gap-4">
-                  <dt className="text-[#4a4a52]">Index</dt>
+                  <dt className="text-[#4a4a52]">{t('Index', 'Namba')}</dt>
                   <dd className="font-mono tabular-nums font-medium text-[#050506]">
                     {dimension.index} / 08
                   </dd>
                 </div>
                 <div className="py-3.5 flex justify-between gap-4">
-                  <dt className="text-[#4a4a52]">Focus</dt>
+                  <dt className="text-[#4a4a52]">{t('Focus', 'Mwelekeo')}</dt>
                   <dd className="text-right font-medium text-[#050506]">
                     {dimension.domain}
                   </dd>
                 </div>
                 <div className="py-3.5 flex justify-between gap-4">
-                  <dt className="text-[#4a4a52]">Phase 1 Status</dt>
+                  <dt className="text-[#4a4a52]">{t('Phase 1 Status', 'Hali ya Awamu ya 1')}</dt>
                   <dd className="font-medium text-[#0047ff]">
-                    {dimension.phaseStatus}
+                    {localizeStatus(dimension.phaseStatus, isSw)}
                   </dd>
                 </div>
                 <div className="py-3.5 flex justify-between gap-4">
-                  <dt className="text-[#4a4a52]">Origin</dt>
+                  <dt className="text-[#4a4a52]">{t('Origin', 'Asili')}</dt>
                   <dd className="font-medium text-[#050506]">
                     Dar es Salaam, Tanzania
                   </dd>
                 </div>
                 <div className="py-3.5 flex justify-between gap-4">
-                  <dt className="text-[#4a4a52]">Established</dt>
+                  <dt className="text-[#4a4a52]">{t('Established', 'Ilianzishwa')}</dt>
                   <dd className="font-mono tabular-nums font-medium text-[#050506]">
                     2021
                   </dd>
@@ -173,7 +194,7 @@ export function DimensionPage() {
 
             <div className="border border-[#e4e4e7] bg-[#f5f5f7] p-6 sm:p-7 space-y-4">
               <h2 className="font-display text-lg font-bold text-[#050506]">
-                Connected Destinations
+                {t('Connected Destinations', 'Viungo Vinavyohusiana')}
               </h2>
               <div className="flex flex-col divide-y divide-[#e4e4e7]">
                 {dimension.relatedLinks.map((link) =>
@@ -207,7 +228,7 @@ export function DimensionPage() {
                 to="/contact"
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#050506] text-white text-xs font-medium px-6 py-4 hover:bg-[#0047ff] transition-colors"
               >
-                Collaborate on {dimension.shortName}
+                {t(`Collaborate on ${dimension.shortName}`, `Shirikiana kwenye ${dimension.title}`)}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -217,7 +238,7 @@ export function DimensionPage() {
 
       {/* Previous / Next Dimension Navigation */}
       <nav
-        aria-label="Dimension navigation"
+        aria-label={t('Dimension navigation', 'Urambazaji wa nyanja')}
         className="border-t border-[#050506]/15 bg-[#f5f5f7]"
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#050506]/15">
@@ -228,7 +249,7 @@ export function DimensionPage() {
             <ArrowLeft className="w-4 h-4 text-[#4a4a52] group-hover:text-[#0047ff] shrink-0 transition-colors" />
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4a4a52] tabular-nums">
-                Previous · {prevDimension.index}
+                {t('Previous', 'Iliyopita')} · {prevDimension.index}
               </p>
               <p className="font-display text-lg font-bold text-[#050506] mt-0.5">
                 {prevDimension.title}
@@ -242,7 +263,7 @@ export function DimensionPage() {
           >
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4a4a52] tabular-nums">
-                Next · {nextDimension.index}
+                {t('Next', 'Inayofuata')} · {nextDimension.index}
               </p>
               <p className="font-display text-lg font-bold text-[#050506] mt-0.5">
                 {nextDimension.title}

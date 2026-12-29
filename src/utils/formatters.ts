@@ -15,7 +15,7 @@ export interface DeliveryOption {
 }
 
 export function formatTZS(amount: number): string {
-  return `TZS ${new Intl.NumberFormat('en-US').format(amount)}`;
+  return `TSh ${new Intl.NumberFormat('en-US').format(amount)}`;
 }
 
 export function buildWhatsAppOrderUrl(

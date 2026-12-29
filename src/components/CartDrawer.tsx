@@ -203,10 +203,10 @@ export function CartDrawer() {
                   const isSelected = deliveryZoneId === zone.id;
                   const optionLabel =
                     zone.id === 'dar'
-                      ? t('Dar es Salaam (3,000 TZS)', 'Dar es Salaam (TZS 3,000)')
+                      ? t('Dar es Salaam (TSh 3,000)', 'Dar es Salaam (TSh 3,000)')
                       : t(
-                          'Outside Dar es Salaam (10,000 TZS)',
-                          'Nje ya Dar es Salaam (TZS 10,000)'
+                          'Outside Dar es Salaam (TSh 10,000)',
+                          'Nje ya Dar es Salaam (TSh 10,000)'
                         );
                   const etaLabel =
                     zone.id === 'dar'

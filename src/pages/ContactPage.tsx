@@ -324,7 +324,7 @@ export function ContactPage() {
           <div className="space-y-4 text-sm text-[#525252] leading-relaxed">
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                {t('Around Dar es Salaam — TZS 3,000', 'Ndani ya Dar es Salaam — TZS 3,000')}
+                {t('Around Dar es Salaam — TSh 3,000', 'Ndani ya Dar es Salaam — TSh 3,000')}
               </p>
               <p className="mt-1">
                 {t(
@@ -335,7 +335,7 @@ export function ContactPage() {
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                {t('Outside Dar es Salaam — TZS 10,000', 'Nje ya Dar es Salaam — TZS 10,000')}
+                {t('Outside Dar es Salaam — TSh 10,000', 'Nje ya Dar es Salaam — TSh 10,000')}
               </p>
               <p className="mt-1">
                 {t(

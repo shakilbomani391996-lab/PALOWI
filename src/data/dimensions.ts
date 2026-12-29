@@ -70,7 +70,7 @@ export const palowiDimensions: PalowiDimension[] = [
     phaseStatus: 'Active',
     tagline: 'Heavyweight garments built on discipline, script identity, and scarcity.',
     summary:
-      'The flagship garment house currently anchored by the active Script Collection in Tanzanian Shillings (TZS), with five future lines in development.',
+      'The flagship garment house currently anchored by the active Script Collection in Tanzanian Shillings (TSh), with five future lines in development.',
     editorialParagraphs: [
       'Every PALOWI garment translates philosophy into physical form. Rather than perpetual seasonal turnover, the house releases intentionally scoped collections grounded in durable combed cotton, loopback fleece, and direct Dar es Salaam dispatch.',
       'The Script Collection is currently the sole active release available to order, while Life Frequency, Most Relevant Brand, PALOWI Luxury, PALOWI Military, and Special Drops progress through studio development.',

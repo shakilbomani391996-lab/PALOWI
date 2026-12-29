@@ -18,8 +18,8 @@ export function ShopPage() {
       'Nunua Script Collection – PALOWI | Mavazi ya Mtaa Tanzania'
     ),
     t(
-      'Shop the Script Collection—the currently available PALOWI release in Tanzanian Shillings (TZS). Heavyweight tees and matching fleece shorts sets.',
-      'Nunua Script Collection — toleo linalopatikana la PALOWI kwa Shilingi za Kitanzania (TZS). T-sheti nzito na seti za bukta.'
+      'Shop the Script Collection—the currently available PALOWI release in Tanzanian Shillings (TSh). Heavyweight tees and matching fleece shorts sets.',
+      'Nunua Script Collection — toleo linalopatikana la PALOWI kwa Shilingi za Kitanzania (TSh). T-sheti nzito na seti za bukta.'
     )
   );
 
@@ -105,7 +105,7 @@ export function ShopPage() {
             {filteredProducts.length === 1
               ? t('Piece Available', 'Kipande Kinapatikana')
               : t('Pieces Available', 'Vipande Vinapatikana')}{' '}
-            · {t('Currency: TZS', 'Sarafu: TZS')}
+            · {t('Currency: TSh', 'Sarafu: TSh')}
           </p>
         </div>
       </div>

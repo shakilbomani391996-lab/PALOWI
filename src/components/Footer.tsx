@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
 import { palowiDimensions } from '../data/dimensions';
+import { useLanguage } from '../context/LanguageContext';
 import { PalowiLogo } from './PalowiLogo';
 
 export function Footer() {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -13,13 +15,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
           {/* Brand Identity */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" aria-label="PALOWI Home" className="inline-block">
+            <Link to="/" aria-label={t('PALOWI Home', 'PALOWI Nyumbani')} className="inline-block">
               <PalowiLogo variant="light" className="h-6 sm:h-7 w-auto" />
             </Link>
             <p className="text-sm text-neutral-300 max-w-sm leading-relaxed">
-              An independent African creative institution founded in Dar es Salaam in 2021.
-              Uniting music, fashion, creative direction, media, knowledge, technology,
-              culture, and long-term mentorship.
+              {t(
+                'An independent African creative institution founded in Dar es Salaam in 2021. Uniting music, fashion, creative direction, media, knowledge, technology, culture, and long-term mentorship.',
+                'Taasisi huru ya ubunifu ya Kiafrika iliyoanzishwa Dar es Salaam mwaka 2021. Ikiunganisha muziki, mitindo, ubunifu, vyombo vya habari, maarifa, teknolojia, utamaduni, na ulezi wa vipaji.'
+              )}
             </p>
             <div className="pt-1 space-y-1.5 text-xs">
               <p className="font-mono uppercase tracking-[0.12em] text-[#5c8dff]">
@@ -34,7 +37,7 @@ export function Footer() {
           {/* Eight Dimensions */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-              Eight Dimensions
+              {t('Eight Dimensions', 'Nyanja Nane')}
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-sm">
               {palowiDimensions.map((dim) => (
@@ -56,27 +59,27 @@ export function Footer() {
           {/* House & Commerce */}
           <div className="lg:col-span-2 space-y-4">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-              House &amp; Shop
+              {t('House & Shop', 'Studio & Duka')}
             </h2>
             <ul className="space-y-2.5 text-sm text-neutral-200">
               <li>
                 <Link to="/shop" className="hover:text-white hover:underline underline-offset-4">
-                  Script Collection Shop
+                  {t('Script Collection Shop', 'Duka la Script Collection')}
                 </Link>
               </li>
               <li>
                 <Link to="/collections" className="hover:text-white hover:underline underline-offset-4">
-                  Collections
+                  {t('Collections', 'Makusanyo')}
                 </Link>
               </li>
               <li>
                 <Link to="/ecosystem" className="hover:text-white hover:underline underline-offset-4">
-                  Ecosystem &amp; Management
+                  {t('Ecosystem & Management', 'Mfumo & Usimamizi')}
                 </Link>
               </li>
               <li>
                 <Link to="/palowians" className="hover:text-white hover:underline underline-offset-4">
-                  PALOWIANS Community
+                  {t('PALOWIANS Community', 'Jamii ya PALOWIANS')}
                 </Link>
               </li>
               <li>
@@ -86,12 +89,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/about" className="hover:text-white hover:underline underline-offset-4">
-                  Brand Bible
+                  {t('Brand Bible', 'Mwongozo wa Chapa')}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white hover:underline underline-offset-4">
-                  Contact Studio
+                  {t('Contact Studio', 'Wasiliana na Studio')}
                 </Link>
               </li>
             </ul>
@@ -100,7 +103,7 @@ export function Footer() {
           {/* Direct Channels */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-              Studio Channels
+              {t('Studio Channels', 'Njia za Studio')}
             </h2>
             <ul className="space-y-3 text-sm text-neutral-200">
               <li>
@@ -145,7 +148,9 @@ export function Footer() {
 
         {/* Bottom Legal Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-400">
-          <p>© 2021–{year} PALOWI®. All rights reserved.</p>
+          <p>
+            © 2021–{year} PALOWI®. {t('All rights reserved.', 'Haki zote zimehifadhiwa.')}
+          </p>
           <p className="text-white tracking-wide">
             Stay True, Stay You. · Stay PALOWI.
           </p>

@@ -5,30 +5,59 @@ import {
   collaborationTracks,
   knowledgePillars,
   palowiDimensions,
+  type PalowiDimension,
 } from '../data/dimensions';
 import { products } from '../data/products';
 import { roster } from '../data/roster';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
 import { HomeHeroSlideshow } from '../components/HomeHeroSlideshow';
 import { ProductCard } from '../components/ProductCard';
 import { WaveformMark } from '../components/WaveformMark';
 
-const operationalIndex = [
-  { label: 'Institution', value: 'PALOWI® · Dar es Salaam, Tanzania' },
-  { label: 'Founded', value: '2021 · Independent Creative House' },
-  { label: 'Active Release', value: 'Script Collection · Available Now' },
-  { label: 'Community', value: 'PALOWIANS · @palowispace_' },
-] as const;
+function localizeStatus(status: PalowiDimension['phaseStatus'], isSw: boolean): string {
+  if (!isSw) return status;
+  if (status === 'Active') return 'Inafanya Kazi';
+  if (status === 'In Development') return 'Inaandaliwa';
+  return 'Hati ya Msingi';
+}
 
 export function HomePage() {
+  const { isSw, t } = useLanguage();
+
   useDocumentTitle(
-    'PALOWI® — Passion, Love & Wisdom | Digital Universe',
-    'PALOWI® is an independent African creative institution born in Dar es Salaam. Explore eight dimensions across music, fashion, media, knowledge, culture, and technology.'
+    t(
+      'PALOWI® — Passion, Love & Wisdom | Digital Universe',
+      'PALOWI® — Passion, Love & Wisdom | Ulimwengu wa Kidijitali'
+    ),
+    t(
+      'PALOWI® is an independent African creative house in Dar es Salaam. Explore eight dimensions across music, fashion, media, knowledge, culture, and technology.',
+      'PALOWI® ni taasisi huru ya ubunifu Dar es Salaam. Gundua nyanja nane za muziki, mitindo, vyombo vya habari, maarifa, utamaduni, na teknolojia.'
+    )
   );
 
   const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
   const inauguralArtist = roster[0];
+
+  const operationalIndex = [
+    {
+      label: t('Institution', 'Taasisi'),
+      value: 'PALOWI® · Dar es Salaam, Tanzania',
+    },
+    {
+      label: t('Founded', 'Ilianzishwa'),
+      value: t('2021 · Independent Creative House', '2021 · Nyumba Huru ya Ubunifu'),
+    },
+    {
+      label: t('Active Release', 'Toleo la Sasa'),
+      value: t('Script Collection · Available Now', 'Script Collection · Linapatikana Sasa'),
+    },
+    {
+      label: t('Community', 'Jamii'),
+      value: 'PALOWIANS · @palowispace_',
+    },
+  ];
 
   return (
     <div className="bg-white text-[#050506]">
@@ -54,9 +83,10 @@ export function HomePage() {
                 </h1>
 
                 <p className="mt-7 text-base text-neutral-300 max-w-md leading-relaxed">
-                  An independent creative institution born in Dar es Salaam. Built to
-                  unite music, fashion, media, knowledge, technology, culture, and
-                  long-term stewardship under one disciplined universe.
+                  {t(
+                    'An independent creative institution born in Dar es Salaam. Built to unite music, fashion, media, knowledge, technology, culture, and long-term stewardship under one disciplined universe.',
+                    'Taasisi huru ya ubunifu iliyozaliwa Dar es Salaam. Imejengwa kuunganisha muziki, mitindo, vyombo vya habari, maarifa, teknolojia, utamaduni, na ulezi wa vipaji chini ya ulimwengu mmoja.'
+                  )}
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -64,14 +94,14 @@ export function HomePage() {
                     to="/dimensions"
                     className="inline-flex items-center gap-2.5 bg-white text-[#050506] text-xs font-medium px-8 py-4 hover:bg-[#5c8dff] hover:text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-white"
                   >
-                    Explore Eight Dimensions
+                    {t('Explore Eight Dimensions', 'Gundua Nyanja Nane')}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     to="/shop"
                     className="inline-flex items-center gap-2 border border-white/55 text-white text-xs font-medium px-7 py-4 hover:bg-white/15 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-white"
                   >
-                    Shop Script Collection
+                    {t('Shop Script Collection', 'Nunua Script Collection')}
                   </Link>
                 </div>
               </div>
@@ -82,7 +112,7 @@ export function HomePage() {
                   to="/about"
                   className="font-medium text-white hover:text-[#5c8dff] transition-colors underline underline-offset-4 whitespace-nowrap focus-visible:outline-white"
                 >
-                  Brand Bible
+                  {t('Brand Bible', 'Mwongozo wa Chapa')}
                 </Link>
               </div>
             </div>
@@ -114,10 +144,13 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 space-y-5">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                01 / Introduction
+                {t('01 / Introduction', '01 / Utangulizi')}
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.05] text-balance">
-                Meaning before noise. Structure before scale.
+                {t(
+                  'Meaning before noise. Structure before scale.',
+                  'Maana kabla ya kelele. Muundo kabla ya ukubwa.'
+                )}
               </h2>
               <WaveformMark
                 className="w-56 h-9 pt-2"
@@ -128,32 +161,51 @@ export function HomePage() {
 
             <div className="lg:col-span-8 space-y-10">
               <p className="text-lg sm:text-xl text-[#1c1c20] leading-[1.7] max-w-2xl">
-                Founded in Tanzania in 2021, <strong className="font-semibold text-[#050506]">PALOWI®</strong>{' '}
-                began with a single principle: <span className="italic">Life goes up. Life goes down. Stay PALOWI.</span>{' '}
-                What started as independent streetwear and artist stewardship now forms the
-                architecture of a disciplined creative institution built for East Africa and the world.
+                {t('Founded in Tanzania in 2021, ', 'Ilianzishwa Tanzania mwaka 2021, ')}
+                <strong className="font-semibold text-[#050506]">PALOWI®</strong>{' '}
+                {t('began with a single principle: ', 'ilianza na kanuni moja: ')}
+                <span className="italic">Life goes up. Life goes down. Stay PALOWI.</span>{' '}
+                {t(
+                  'What started as independent streetwear and artist stewardship now forms the architecture of a disciplined creative institution built for East Africa and the world.',
+                  'Kilichoanza kama mavazi huru ya mtaa na usimamizi wa wasanii sasa kinaunda msingi wa taasisi yenye nidhamu kwa Afrika Mashariki na dunia.'
+                )}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 border-t border-[#e4e4e7]">
                 <div>
                   <p className="font-mono text-xs text-[#0047ff] tracking-[0.12em]">PA</p>
-                  <h3 className="font-display text-xl font-bold mt-2">Passion</h3>
+                  <h3 className="font-display text-xl font-bold mt-2">
+                    {t('Passion', 'Shauku (Passion)')}
+                  </h3>
                   <p className="text-sm text-[#4a4a52] mt-2 leading-relaxed">
-                    Relentless creative conviction—every garment, record, and essay starts with real intent.
+                    {t(
+                      'Relentless creative conviction—every garment, record, and essay starts with real intent.',
+                      'Msukumo wa kweli wa ubunifu — kila vazi, wimbo, na makala vinaanza na kusudi.'
+                    )}
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-xs text-[#0047ff] tracking-[0.12em]">LO</p>
-                  <h3 className="font-display text-xl font-bold mt-2">Love</h3>
+                  <h3 className="font-display text-xl font-bold mt-2">
+                    {t('Love', 'Upendo (Love)')}
+                  </h3>
                   <p className="text-sm text-[#4a4a52] mt-2 leading-relaxed">
-                    Deep respect for craft, people, and the community carrying PALOWI forward together.
+                    {t(
+                      'Deep respect for craft, people, and the community carrying PALOWI forward together.',
+                      'Heshima ya dhati kwa sanaa, watu, na jamii inayoibeba PALOWI mbele pamoja.'
+                    )}
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-xs text-[#0047ff] tracking-[0.12em]">WI</p>
-                  <h3 className="font-display text-xl font-bold mt-2">Wisdom</h3>
+                  <h3 className="font-display text-xl font-bold mt-2">
+                    {t('Wisdom', 'Hekima (Wisdom)')}
+                  </h3>
                   <p className="text-sm text-[#4a4a52] mt-2 leading-relaxed">
-                    Composure through peaks and valleys—building lasting institutions instead of fleeting hype.
+                    {t(
+                      'Composure through peaks and valleys—building lasting institutions instead of fleeting hype.',
+                      'Utulivu katika kupanda na kushuka — kujenga taasisi zinazodumu badala ya kelele za muda.'
+                    )}
                   </p>
                 </div>
               </div>
@@ -168,17 +220,21 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#050506]/15">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                02 / The Eight Dimensions
+                {t('02 / The Eight Dimensions', '02 / Nyanja Nane')}
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold mt-2 leading-[1.02] text-balance">
-                Architecture of the Digital Universe
+                {t(
+                  'Architecture of the Digital Universe',
+                  'Muundo wa Ulimwengu wa Kidijitali'
+                )}
               </h2>
             </div>
             <Link
               to="/dimensions"
               className="inline-flex items-center gap-2 text-xs font-medium text-[#050506] hover:text-[#0047ff] transition-colors whitespace-nowrap shrink-0 underline underline-offset-4"
             >
-              View Full Directory <ArrowRight className="w-4 h-4" />
+              {t('View Full Directory', 'Tazama Orodha Kamili')}{' '}
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -212,7 +268,7 @@ export function HomePage() {
                     {dim.shortName}
                   </span>
                   <span className="text-[#050506] group-hover:text-[#5c8dff] shrink-0">
-                    {dim.phaseStatus}
+                    {localizeStatus(dim.phaseStatus, isSw)}
                   </span>
                 </div>
               </Link>
@@ -227,15 +283,17 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#e4e4e7]">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                03 / Featured Projects
+                {t('03 / Featured Projects', '03 / Miradi Teule')}
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 text-balance">
-                Active Releases &amp; Inaugural Work
+                {t('Active Releases & Inaugural Work', 'Matoleo ya Sasa & Kazi za Kwanza')}
               </h2>
             </div>
             <p className="text-sm text-[#4a4a52] max-w-md leading-relaxed">
-              Only verified PALOWI work currently live or in active development—no
-              invented metrics or placeholder case studies.
+              {t(
+                'Only verified PALOWI work currently live or in active development—no invented metrics or placeholder case studies.',
+                'Kazi halisi pekee za PALOWI zinazopatikana au zilizo kwenye maandalizi — bila takwimu au miradi ya kubuni.'
+              )}
             </p>
           </div>
 
@@ -255,15 +313,16 @@ export function HomePage() {
             <div className="lg:col-span-5 flex flex-col justify-between py-1 space-y-6">
               <div className="space-y-4">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0047ff]">
-                  PALOWI Fashion · Active Release
+                  PALOWI Fashion · {t('Active Release', 'Toleo la Sasa')}
                 </p>
                 <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
                   Script Collection
                 </h3>
                 <p className="text-base text-[#4a4a52] leading-relaxed">
-                  The sole active apparel release currently available to order. Heavyweight
-                  combed cotton tees and matching loopback fleece shorts sets carrying the
-                  sweeping Palowi® script in Chalk White, Obsidian Black, and Heather Grey.
+                  {t(
+                    'The sole active apparel release currently available to order. Heavyweight combed cotton tees and matching loopback fleece shorts sets carrying the sweeping Palowi® script in Chalk White, Obsidian Black, and Heather Grey.',
+                    'Toleo pekee la mavazi linalopatikana kuagiza kwa sasa. T-sheti nzito za pamba na seti za bukta zenye chapa ya Palowi® katika rangi nyeupe, nyeusi, na kijivu.'
+                  )}
                 </p>
               </div>
 
@@ -272,13 +331,13 @@ export function HomePage() {
                   to="/shop"
                   className="inline-flex items-center gap-2 bg-[#050506] text-white text-xs font-medium px-6 py-3.5 hover:bg-[#0047ff] transition-colors whitespace-nowrap"
                 >
-                  Shop Collection <ArrowRight className="w-4 h-4" />
+                  {t('Shop Collection', 'Nunua Mkusanyiko')} <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/collections"
                   className="inline-flex items-center gap-2 border border-[#050506] text-[#050506] text-xs font-medium px-6 py-3.5 hover:bg-[#f5f5f7] transition-colors whitespace-nowrap"
                 >
-                  Lookbook
+                  {t('Lookbook', 'Picha za Kampeni')}
                 </Link>
               </div>
             </div>
@@ -301,16 +360,17 @@ export function HomePage() {
                 <div className="p-7 flex flex-col flex-1 justify-between space-y-5">
                   <div className="space-y-2.5">
                     <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0047ff]">
-                      PALOWI Music · Inaugural Artist
+                      PALOWI Music · {t('Inaugural Artist', 'Msanii wa Kwanza')}
                     </p>
                     <h3 className="font-display text-2xl font-bold">
                       {inauguralArtist.stageName} ({inauguralArtist.nameMeaning})
                     </h3>
                     <p className="text-sm text-[#4a4a52] leading-relaxed">
-                      Released EP <strong className="text-[#050506]">KUTA</strong> on
-                      Audiomack alongside upcoming debut album{' '}
-                      <strong className="text-[#050506]">WALI MAHARAGE</strong> and
-                      planned project{' '}
+                      {t('Released EP ', 'EP iliyotoka ')}
+                      <strong className="text-[#050506]">KUTA</strong>{' '}
+                      {t('on Audiomack alongside upcoming debut album ', 'kwenye Audiomack pamoja na albamu ijayo ')}
+                      <strong className="text-[#050506]">WALI MAHARAGE</strong>{' '}
+                      {t('and planned project ', 'na mradi ujao ')}
                       <strong className="text-[#050506]">SHAQSTROLOGY</strong>.
                     </p>
                   </div>
@@ -319,7 +379,8 @@ export function HomePage() {
                       to={`/artists/${inauguralArtist.slug}`}
                       className="inline-flex items-center gap-1.5 text-[#050506] hover:text-[#0047ff] transition-colors"
                     >
-                      Open Artist EPK <ArrowRight className="w-3.5 h-3.5" />
+                      {t('Open Artist EPK', 'Fungua Wasifu wa Msanii')}{' '}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <a
                       href={inauguralArtist.contact.musicUrl}
@@ -327,7 +388,7 @@ export function HomePage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-[#4a4a52] hover:text-[#050506] transition-colors"
                     >
-                      Stream KUTA <ArrowUpRight className="w-3.5 h-3.5" />
+                      {t('Stream KUTA', 'Sikiliza KUTA')} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -348,14 +409,16 @@ export function HomePage() {
               <div className="p-7 flex flex-col flex-1 justify-between space-y-5">
                 <div className="space-y-2.5">
                   <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0047ff]">
-                    PALOWI Culture · Official Community
+                    PALOWI Culture · {t('Official Community', 'Jamii Rasmi')}
                   </p>
                   <h3 className="font-display text-2xl font-bold">
                     PALOWIANS
                   </h3>
                   <p className="text-sm text-[#4a4a52] leading-relaxed">
-                    The living community circle connecting wearers, musicians, visual
-                    creatives, and athletes around JIVIKE UPALOWI and @palowispace_.
+                    {t(
+                      'The living community circle connecting wearers, musicians, visual creatives, and athletes around JIVIKE UPALOWI and @palowispace_.',
+                      'Duara la jamii linalowaunganisha wavaaji, wanamuziki, wabunifu wa picha, na wanamichezo kupitia JIVIKE UPALOWI na @palowispace_.'
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-4 pt-3 border-t border-[#e4e4e7] text-xs font-medium">
@@ -363,7 +426,8 @@ export function HomePage() {
                     to="/palowians"
                     className="inline-flex items-center gap-1.5 text-[#050506] hover:text-[#0047ff] transition-colors"
                   >
-                    Enter PALOWIANS Space <ArrowRight className="w-3.5 h-3.5" />
+                    {t('Enter PALOWIANS Space', 'Ingia Jamii ya PALOWIANS')}{' '}
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <a
                     href={brandConfig.contact.instagramUrl}
@@ -384,17 +448,17 @@ export function HomePage() {
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#4a4a52]">
-                  Script Collection · TZS Catalogue
+                  {t('Script Collection · TSh Catalogue', 'Script Collection · Orodha ya TSh')}
                 </p>
                 <h3 className="font-display text-2xl font-bold mt-1">
-                  Available Now
+                  {t('Available Now', 'Vinapatikana Sasa')}
                 </h3>
               </div>
               <Link
                 to="/shop"
                 className="text-xs font-medium text-[#050506] hover:text-[#0047ff] underline underline-offset-4 whitespace-nowrap"
               >
-                Shop All Pieces
+                {t('Shop All Pieces', 'Tazama Bidhaa Zote')}
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
@@ -419,22 +483,26 @@ export function HomePage() {
                 />
               </div>
               <figcaption className="mt-3 font-mono text-xs text-[#4a4a52]">
-                Fig. 01 — Research &amp; archival space study, PALOWI Knowledge.
+                Fig. 01 — {t('Research & archival space study, PALOWI Knowledge.', 'Kumbukumbu na utafiti, PALOWI Knowledge.')}
               </figcaption>
             </figure>
 
             <div className="lg:col-span-6 space-y-8">
               <div className="space-y-4">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                  04 / Knowledge &amp; Discovery
+                  {t('04 / Knowledge & Discovery', '04 / Maarifa & Ugunduzi')}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.05] text-balance">
-                  Ideas archived with institutional rigor.
+                  {t(
+                    'Ideas archived with institutional rigor.',
+                    'Fikra zilizohifadhiwa kwa nidhamu ya kitaasisi.'
+                  )}
                 </h2>
                 <p className="text-base text-[#4a4a52] leading-relaxed max-w-xl">
-                  Wisdom requires stillness and documentation. PALOWI Knowledge preserves
-                  our philosophy, creative frameworks, and open cultural study—free from
-                  algorithmic rush.
+                  {t(
+                    'Wisdom requires stillness and documentation. PALOWI Knowledge preserves our philosophy, creative frameworks, and open cultural study—free from algorithmic rush.',
+                    'Hekima inahitaji utulivu na kumbukumbu. PALOWI Knowledge inahifadhi falsafa yetu, mifumo ya ubunifu, na tafiti za utamaduni — mbali na haraka ya mitandao.'
+                  )}
                 </p>
               </div>
 
@@ -461,13 +529,13 @@ export function HomePage() {
                   to="/dimensions/knowledge"
                   className="inline-flex items-center gap-2 bg-[#050506] text-white text-xs font-medium px-6 py-3.5 hover:bg-[#0047ff] transition-colors whitespace-nowrap"
                 >
-                  Explore Knowledge <ArrowRight className="w-4 h-4" />
+                  {t('Explore Knowledge', 'Gundua Maarifa')} <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/dimensions/foundation"
                   className="inline-flex items-center gap-2 border border-[#050506] text-[#050506] text-xs font-medium px-6 py-3.5 hover:bg-[#f5f5f7] transition-colors whitespace-nowrap"
                 >
-                  Foundation Charter
+                  {t('Foundation Charter', 'Hati ya Foundation')}
                 </Link>
               </div>
             </div>
@@ -481,16 +549,21 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b border-white/15">
             <div className="lg:col-span-7 space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#5c8dff]">
-                05 / Culture &amp; Creativity
+                {t('05 / Culture & Creativity', '05 / Utamaduni & Ubunifu')}
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-bold leading-[1.02] text-balance">
-                East African cinema, sound, and future form.
+                {t(
+                  'East African cinema, sound, and future form.',
+                  'Sinema, sauti, na mustakabali wa Afrika Mashariki.'
+                )}
               </h2>
             </div>
             <div className="lg:col-span-5 lg:text-right">
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-md lg:ml-auto">
-                Connecting analog recording rooms, visual storytelling, and architectural
-                digital systems into one coherent cultural language.
+                {t(
+                  'Connecting analog recording rooms, visual storytelling, and architectural digital systems into one coherent cultural language.',
+                  'Tukiunganisha studio za kurekodi, usimulizi wa picha, na mifumo ya kidijitali katika lugha moja ya utamaduni.'
+                )}
               </p>
             </div>
           </div>
@@ -511,7 +584,10 @@ export function HomePage() {
                 <div>
                   <p className="font-mono text-xs text-[#5c8dff]">PALOWI MEDIA</p>
                   <h3 className="font-display text-2xl font-bold mt-1">
-                    Sound Sessions &amp; Documentary Direction
+                    {t(
+                      'Sound Sessions & Documentary Direction',
+                      'Vikao vya Sauti & Utengenezaji wa Filamu'
+                    )}
                   </h3>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-neutral-400 group-hover:text-white shrink-0 mt-1" />
@@ -533,7 +609,10 @@ export function HomePage() {
                 <div>
                   <p className="font-mono text-xs text-[#5c8dff]">PALOWI TECHNOLOGY</p>
                   <h3 className="font-display text-2xl font-bold mt-1">
-                    Digital Systems &amp; Architecture
+                    {t(
+                      'Digital Systems & Architecture',
+                      'Mifumo & Usanifu wa Kidijitali'
+                    )}
                   </h3>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-neutral-400 group-hover:text-white shrink-0 mt-1" />
@@ -550,35 +629,44 @@ export function HomePage() {
             <div className="lg:col-span-7 space-y-8">
               <div className="space-y-4">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                  06 / About PALOWI
+                  {t('06 / About PALOWI', '06 / Kuhusu PALOWI')}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.05] text-balance">
-                  Born in Dar es Salaam. Architected for the world.
+                  {t(
+                    'Born in Dar es Salaam. Architected for the world.',
+                    'Imezaliwa Dar es Salaam. Imejengwa kwa ajili ya dunia.'
+                  )}
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[#050506]/15">
                 <div className="space-y-2">
                   <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#050506]">
-                    Mission
+                    {t('Mission', 'Dhamira')}
                   </h3>
                   <p className="text-sm text-[#4a4a52] leading-relaxed">
-                    {brandConfig.mission}
+                    {t(
+                      brandConfig.mission,
+                      'Kuunda nyumba ya kimataifa ya mavazi ya mtaa na mfumo wa ubunifu kutoka Tanzania unaowakilisha maisha, utamaduni, hekima, na mizani.'
+                    )}
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-[#050506]">
-                    Vision
+                    {t('Vision', 'Maono')}
                   </h3>
                   <p className="text-sm text-[#4a4a52] leading-relaxed">
-                    {brandConfig.vision}
+                    {t(
+                      brandConfig.vision,
+                      'Kusimama kama alama ya kimataifa ya Life Frequency — tukibeba utamaduni wa Afrika Mashariki kutoka Dar es Salaam hadi duniani kote.'
+                    )}
                   </p>
                 </div>
               </div>
 
               <div className="pt-6 border-t border-[#050506]/15">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#4a4a52] mb-3">
-                  Expansion Horizon
+                  {t('Expansion Horizon', 'Dira ya Ukuaji')}
                 </p>
                 <p className="font-display text-base sm:text-lg font-bold text-[#050506]">
                   {brandConfig.expansionPath.join('  →  ')}
@@ -590,7 +678,8 @@ export function HomePage() {
                   to="/about"
                   className="inline-flex items-center gap-2 border border-[#050506] text-[#050506] text-xs font-medium px-7 py-4 hover:bg-[#050506] hover:text-white transition-colors whitespace-nowrap"
                 >
-                  Read Complete Brand Bible <ArrowRight className="w-4 h-4" />
+                  {t('Read Complete Brand Bible', 'Soma Mwongozo Kamili wa Chapa')}{' '}
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -604,7 +693,7 @@ export function HomePage() {
                 />
               </div>
               <figcaption className="mt-3 font-mono text-xs text-[#4a4a52]">
-                Fig. 02 — Mentorship &amp; craft studio study, PALOWI Foundation charter.
+                Fig. 02 — {t('Mentorship & craft studio study, PALOWI Foundation charter.', 'Mafunzo na ulezi wa vipaji, hati ya PALOWI Foundation.')}
               </figcaption>
             </figure>
           </div>
@@ -617,17 +706,18 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#e4e4e7]">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#0047ff]">
-                07 / Collaboration Opportunities
+                {t('07 / Collaboration Opportunities', '07 / Fursa za Ushirikiano')}
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 leading-[1.05] text-balance">
-                Build with the studio.
+                {t('Build with the studio.', 'Jenga pamoja na studio.')}
               </h2>
             </div>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 bg-[#050506] text-white text-xs font-medium px-7 py-4 hover:bg-[#0047ff] transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
             >
-              Open Contact Desk <ArrowRight className="w-4 h-4" />
+              {t('Open Contact Desk', 'Fungua Dawati la Mawasiliano')}{' '}
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 

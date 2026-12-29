@@ -1,117 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://palowi.co.tz/</loc>
+    <loc>https://palowi.netlify.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions</loc>
+    <loc>https://palowi.netlify.app/dimensions</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/music</loc>
+    <loc>https://palowi.netlify.app/dimensions/music</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/fashion</loc>
+    <loc>https://palowi.netlify.app/dimensions/fashion</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/creative</loc>
+    <loc>https://palowi.netlify.app/dimensions/creative</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/media</loc>
+    <loc>https://palowi.netlify.app/dimensions/media</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/knowledge</loc>
+    <loc>https://palowi.netlify.app/dimensions/knowledge</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/technology</loc>
+    <loc>https://palowi.netlify.app/dimensions/technology</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/culture</loc>
+    <loc>https://palowi.netlify.app/dimensions/culture</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/dimensions/foundation</loc>
+    <loc>https://palowi.netlify.app/dimensions/foundation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/shop</loc>
+    <loc>https://palowi.netlify.app/shop</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/collections</loc>
+    <loc>https://palowi.netlify.app/collections</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/ecosystem</loc>
+    <loc>https://palowi.netlify.app/ecosystem</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/palowians</loc>
+    <loc>https://palowi.netlify.app/palowians</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/artists/shakil-gig</loc>
+    <loc>https://palowi.netlify.app/artists/shakil-gig</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/about</loc>
+    <loc>https://palowi.netlify.app/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/contact</loc>
+    <loc>https://palowi.netlify.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-script-tee-white</loc>
+    <loc>https://palowi.netlify.app/product/palowi-script-tee-white</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-script-tee-heather-grey</loc>
+    <loc>https://palowi.netlify.app/product/palowi-script-tee-heather-grey</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-script-two-piece-set-grey</loc>
+    <loc>https://palowi.netlify.app/product/palowi-script-two-piece-set-grey</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-script-tee-black</loc>
+    <loc>https://palowi.netlify.app/product/palowi-script-tee-black</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-script-fleece-shorts-grey</loc>
+    <loc>https://palowi.netlify.app/product/palowi-script-fleece-shorts-grey</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://palowi.co.tz/product/palowi-vinyl-session-script-tee</loc>
+    <loc>https://palowi.netlify.app/product/palowi-vinyl-session-script-tee</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

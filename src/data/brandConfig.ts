@@ -78,7 +78,7 @@ export const brandConfig = {
     {
       title: 'Trust',
       description:
-        'Honest heavyweight materials, transparent TZS pricing, and direct personal service.',
+        'Honest heavyweight materials, transparent TSh pricing, and direct personal service.',
     },
     {
       title: 'Culture',

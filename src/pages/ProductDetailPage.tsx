@@ -481,9 +481,9 @@ export function ProductDetailPage() {
                     'Every order is personally confirmed by the PALOWI studio via WhatsApp prior to dispatch. Delivery is ',
                     'Kila oda inathibitishwa moja kwa moja na studio ya PALOWI kupitia WhatsApp kabla ya kutumwa. Usafirishaji ni '
                   )}
-                  <strong className="text-[#0a0a0a]">TZS 3,000</strong>{' '}
+                  <strong className="text-[#0a0a0a]">TSh 3,000</strong>{' '}
                   {t('around Dar es Salaam (same-day or next-day rider) and ', 'ndani ya Dar es Salaam (siku hiyohiyo au inayofuata) na ')}
-                  <strong className="text-[#0a0a0a]">TZS 10,000</strong>{' '}
+                  <strong className="text-[#0a0a0a]">TSh 10,000</strong>{' '}
                   {t('outside Dar es Salaam via regional courier dispatch.', 'nje ya Dar es Salaam kupitia mabasi au wakala wa usafirishaji mikoani.')}
                 </p>
               )}

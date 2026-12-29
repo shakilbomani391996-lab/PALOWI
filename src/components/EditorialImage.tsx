@@ -31,6 +31,14 @@ const OPTIMIZED_WEBP_MAP: Record<string, string> = {
     '/assets/optimized/palowi_studio_cap_1795925721741.webp',
   '/src/assets/images/script_black_hoodie_1795925720368.jpg':
     '/assets/optimized/script_black_hoodie_1795925720368.webp',
+  '/src/assets/images/palowi_knowledge_archive_1798528224135.jpg':
+    '/assets/optimized/palowi_knowledge_archive_1798528224135.webp',
+  '/src/assets/images/palowi_media_cinema_1798528224031.jpg':
+    '/assets/optimized/palowi_media_cinema_1798528224031.webp',
+  '/src/assets/images/palowi_tech_sculpture_1798528223858.jpg':
+    '/assets/optimized/palowi_tech_sculpture_1798528223858.webp',
+  '/src/assets/images/palowi_foundation_space_1798528224676.jpg':
+    '/assets/optimized/palowi_foundation_space_1798528224676.webp',
 };
 
 function isSafeImageSrc(src: string): boolean {
