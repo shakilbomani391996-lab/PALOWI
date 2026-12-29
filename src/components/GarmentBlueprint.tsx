@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext';
 import type { Product } from '../data/products';
 
 interface GarmentBlueprintProps {
@@ -9,11 +10,15 @@ export function GarmentBlueprint({
   garmentType = 'tee',
   product,
 }: GarmentBlueprintProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="w-full h-full bg-[#f7f7f5] text-[#0a0a0a] flex flex-col justify-between p-6 sm:p-10 select-none">
       <div className="flex items-start justify-between gap-4 border-b border-[#0a0a0a]/15 pb-4">
         <div>
-          <p className="font-mono text-xs text-[#525252]">Technical Pattern Spec</p>
+          <p className="font-mono text-xs text-[#525252]">
+            {t('Technical Pattern Spec', 'Maelezo ya Kipimo cha Vazi')}
+          </p>
           <p className="font-display text-base font-semibold mt-0.5">{product.name}</p>
         </div>
         <span className="font-mono text-xs tabular-nums text-[#525252] uppercase">
@@ -107,8 +112,12 @@ export function GarmentBlueprint({
       </div>
 
       <div className="border-t border-[#0a0a0a]/15 pt-4 flex items-center justify-between gap-4 text-xs">
-        <span className="font-mono text-[#525252]">PALOWI Woven Tag · Stay True, Stay You</span>
-        <span className="font-mono tabular-nums text-[#0a0a0a]">Est. 2021</span>
+        <span className="font-mono text-[#525252]">
+          {t('PALOWI Woven Tag · Stay True, Stay You', 'Lebo ya PALOWI · Stay True, Stay You')}
+        </span>
+        <span className="font-mono tabular-nums text-[#0a0a0a]">
+          {t('Est. 2021', 'Tangu 2021')}
+        </span>
       </div>
     </div>
   );

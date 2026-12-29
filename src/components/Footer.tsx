@@ -1,111 +1,117 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
-import { collections } from '../data/collections';
+import { palowiDimensions } from '../data/dimensions';
 import { PalowiLogo } from './PalowiLogo';
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0a0a0a] text-white border-t border-[#0a0a0a]">
+    <footer className="bg-[#050506] text-white border-t border-white/10">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
-          {/* Brand Manifesto */}
-          <div className="lg:col-span-5 space-y-5">
+          {/* Brand Identity */}
+          <div className="lg:col-span-4 space-y-5">
             <Link to="/" aria-label="PALOWI Home" className="inline-block">
               <PalowiLogo variant="light" className="h-6 sm:h-7 w-auto" />
             </Link>
-            <p className="text-sm text-neutral-300 max-w-md leading-relaxed">
-              Independent Tanzanian creative house &amp; streetwear ecosystem founded in
-              Dar es Salaam (2021). Managing Artists, Creatives, Brands, and Athletes
-              alongside limited streetwear drops.
+            <p className="text-sm text-neutral-300 max-w-sm leading-relaxed">
+              An independent African creative institution founded in Dar es Salaam in 2021.
+              Uniting music, fashion, creative direction, media, knowledge, technology,
+              culture, and long-term mentorship.
             </p>
-            <div className="pt-1 space-y-1 text-xs text-neutral-300">
-              <p className="font-medium text-[#b8964c] tracking-wide">
-                {brandConfig.sloganFrequency}
+            <div className="pt-1 space-y-1.5 text-xs">
+              <p className="font-mono uppercase tracking-[0.12em] text-[#5c8dff]">
+                PASSION • LOVE • WISDOM
               </p>
-              <p>
-                {brandConfig.sloganSecondary} · {brandConfig.acronymMeaning}
+              <p className="text-neutral-300 tracking-wide">
+                THE MOST RELEVANT. · {brandConfig.sloganSecondary}
               </p>
             </div>
           </div>
 
-          {/* Navigation */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-xs font-medium text-neutral-400">Ecosystem</h2>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/shop" className="hover:underline underline-offset-4">
-                  Shop All
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections" className="hover:underline underline-offset-4">
-                  Collections
-                </Link>
-              </li>
-              <li>
-                <Link to="/ecosystem" className="hover:underline underline-offset-4">
-                  Talent &amp; Brands
-                </Link>
-              </li>
-              <li>
-                <Link to="/palowians" className="hover:underline underline-offset-4">
-                  PALOWIANS Community
-                </Link>
-              </li>
-              <li>
-                <Link to="/artists/shakil-gig" className="hover:underline underline-offset-4">
-                  Shakil G.I.G (Artist)
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:underline underline-offset-4">
-                  Brand Bible
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:underline underline-offset-4">
-                  Contact Studio
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Collections */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-xs font-medium text-neutral-400">Collections</h2>
-            <ul className="space-y-2.5 text-sm">
-              {collections.map((col) => (
-                <li key={col.id}>
+          {/* Eight Dimensions */}
+          <div className="lg:col-span-3 space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
+              Eight Dimensions
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-sm">
+              {palowiDimensions.map((dim) => (
+                <li key={dim.slug}>
                   <Link
-                    to={col.status === 'Available Now' ? '/shop' : '/collections'}
-                    className="hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+                    to={`/dimensions/${dim.slug}`}
+                    className="inline-flex items-center gap-2.5 text-neutral-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
-                    <span>{col.name}</span>
-                    {col.status === 'Available Now' && (
-                      <span className="text-[11px] text-[#b8964c]">· Live</span>
-                    )}
+                    <span className="font-mono text-[11px] tabular-nums text-[#5c8dff]">
+                      {dim.index}
+                    </span>
+                    <span>{dim.title}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* House & Commerce */}
+          <div className="lg:col-span-2 space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
+              House &amp; Shop
+            </h2>
+            <ul className="space-y-2.5 text-sm text-neutral-200">
+              <li>
+                <Link to="/shop" className="hover:text-white hover:underline underline-offset-4">
+                  Script Collection Shop
+                </Link>
+              </li>
+              <li>
+                <Link to="/collections" className="hover:text-white hover:underline underline-offset-4">
+                  Collections
+                </Link>
+              </li>
+              <li>
+                <Link to="/ecosystem" className="hover:text-white hover:underline underline-offset-4">
+                  Ecosystem &amp; Management
+                </Link>
+              </li>
+              <li>
+                <Link to="/palowians" className="hover:text-white hover:underline underline-offset-4">
+                  PALOWIANS Community
+                </Link>
+              </li>
+              <li>
+                <Link to="/artists/shakil-gig" className="hover:text-white hover:underline underline-offset-4">
+                  Shakil G.I.G (EPK)
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-white hover:underline underline-offset-4">
+                  Brand Bible
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-white hover:underline underline-offset-4">
+                  Contact Studio
+                </Link>
+              </li>
+            </ul>
+          </div>
+
           {/* Direct Channels */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="text-xs font-medium text-neutral-400">Studio Channels</h2>
-            <ul className="space-y-3 text-sm">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-400">
+              Studio Channels
+            </h2>
+            <ul className="space-y-3 text-sm text-neutral-200">
               <li>
                 <a
                   href={`https://wa.me/${brandConfig.contact.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4"
                 >
                   WhatsApp ({brandConfig.contact.whatsappDisplay}){' '}
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#5c8dff]" />
                 </a>
               </li>
               <li>
@@ -113,30 +119,33 @@ export function Footer() {
                   href={brandConfig.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4"
                 >
                   Instagram ({brandConfig.contact.instagramHandle}){' '}
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#5c8dff]" />
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${brandConfig.contact.email}`}
-                  className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4"
                 >
-                  {brandConfig.contact.email} <ArrowUpRight className="w-3.5 h-3.5" />
+                  {brandConfig.contact.email}{' '}
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#5c8dff]" />
                 </a>
               </li>
             </ul>
-            <p className="text-xs text-neutral-400 pt-2">
-              {brandConfig.origin} · {brandConfig.contact.studioHours}
+            <p className="text-xs text-neutral-400 pt-2 leading-relaxed">
+              {brandConfig.origin}
+              <br />
+              {brandConfig.contact.studioHours}
             </p>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
+        {/* Bottom Legal Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-400">
-          <p>© 2021–{year} PALOWI. All rights reserved.</p>
+          <p>© 2021–{year} PALOWI®. All rights reserved.</p>
           <p className="text-white tracking-wide">
             Stay True, Stay You. · Stay PALOWI.
           </p>

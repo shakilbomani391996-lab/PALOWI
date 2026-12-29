@@ -3,14 +3,23 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Music } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
 import { roster } from '../data/roster';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
 import { WaveformMark } from '../components/WaveformMark';
 
 export function EcosystemPage() {
+  const { isSw, t } = useLanguage();
+
   useDocumentTitle(
-    'Ecosystem & Management – PALOWI | Artists, Creatives, Brands & Athletes',
-    'PALOWI Ecosystem: talent management and cultural direction for Artists, Creatives, Brands, and Athletes from Dar es Salaam to the world.'
+    t(
+      'Ecosystem & Management – PALOWI | Artists, Creatives, Brands & Athletes',
+      'Mfumo & Usimamizi – PALOWI | Wasanii, Wabunifu, Chapa & Wanamichezo'
+    ),
+    t(
+      'PALOWI Ecosystem: talent management and cultural direction for Artists, Creatives, Brands, and Athletes from Dar es Salaam to the world.',
+      'Mfumo wa PALOWI: usimamizi wa vipaji na mwelekeo wa utamaduni kwa Wasanii, Wabunifu, Chapa, na Wanamichezo kutoka Dar es Salaam hadi duniani.'
+    )
   );
 
   const [selectedDivision, setSelectedDivision] = useState<string>('Artists & Musicians');
@@ -21,7 +30,9 @@ export function EcosystemPage() {
 
   const featuredArtist = roster[0];
 
-  const composedBrief = `Hello PALOWI Management Desk,\n\nDivision: ${selectedDivision}\nName / Brand: ${applicantName.trim() || 'Not specified'}\nInstagram / Link: ${portfolioOrHandle.trim() || 'Not specified'}\n\nProject / Representation Brief:\n${brief.trim()}`;
+  const composedBrief = isSw
+    ? `Habari Dawati la Usimamizi la PALOWI,\n\nKitengo: ${selectedDivision}\nJina / Chapa: ${applicantName.trim() || 'Haijawekwa'}\nInstagram / Kiungo: ${portfolioOrHandle.trim() || 'Haijawekwa'}\n\nMaelezo ya Mradi / Uwakilishi:\n${brief.trim()}`
+    : `Hello PALOWI Management Desk,\n\nDivision: ${selectedDivision}\nName / Brand: ${applicantName.trim() || 'Not specified'}\nInstagram / Link: ${portfolioOrHandle.trim() || 'Not specified'}\n\nProject / Representation Brief:\n${brief.trim()}`;
 
   const whatsappUrl = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(composedBrief)}`;
   const emailUrl = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(`[PALOWI Ecosystem] ${selectedDivision}`)}&body=${encodeURIComponent(composedBrief)}`;
@@ -29,7 +40,12 @@ export function EcosystemPage() {
   const handleBriefSend = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!applicantName.trim() || !brief.trim()) {
       e.preventDefault();
-      setBriefError('Please enter your name/brand and a short project brief before sending.');
+      setBriefError(
+        t(
+          'Please enter your name/brand and a short project brief before sending.',
+          'Tafadhali weka jina au chapa yako na maelezo mafupi ya mradi kabla ya kutuma.'
+        )
+      );
       return;
     }
     setBriefError('');
@@ -43,24 +59,31 @@ export function EcosystemPage() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
               <p className="text-xs font-medium text-[#525252]">
-                PALOWI Ecosystem · Management &amp; Cultural Architecture
+                {t(
+                  'PALOWI Ecosystem · Management & Cultural Architecture',
+                  'Mfumo wa PALOWI · Usimamizi & Usanifu wa Utamaduni'
+                )}
               </p>
               <h1
                 className="font-display font-bold tracking-tight leading-[0.98] text-[#0a0a0a] text-balance"
                 style={{ fontSize: 'clamp(2.35rem, 4.2vw, 4rem)' }}
               >
-                Beyond Apparel.
+                {t('Beyond Apparel.', 'Zaidi ya Mavazi.')}
                 <br />
-                A Global Creative House.
+                {t('A Global Creative House.', 'Nyumba ya Ubunifu Duniani.')}
               </h1>
               <p className="text-base sm:text-lg text-[#525252] leading-relaxed max-w-2xl">
-                Born in Dar es Salaam in 2021, PALOWI operates at the intersection of
-                streetwear, culture, and talent. Alongside our limited apparel capsules,
-                we manage and position{' '}
+                {t(
+                  'Born in Dar es Salaam in 2021, PALOWI operates at the intersection of streetwear, culture, and talent. Alongside our limited apparel capsules, we manage and position ',
+                  'Ilianzishwa Dar es Salaam mwaka 2021, PALOWI inafanya kazi kati ya mavazi ya mtaa, utamaduni, na vipaji. Pamoja na matoleo yetu adimu ya mavazi, tunasimamia na kukuza '
+                )}
                 <strong className="text-[#0a0a0a] font-semibold">
-                  Artists, Creatives, Brands, and Athletes
+                  {t('Artists, Creatives, Brands, and Athletes', 'Wasanii, Wabunifu, Chapa, na Wanamichezo')}
                 </strong>{' '}
-                building lasting legacy across East Africa and globally.
+                {t(
+                  'building lasting legacy across East Africa and globally.',
+                  'wanaojenga urithi wa kudumu Afrika Mashariki na duniani kote.'
+                )}
               </p>
             </div>
 
@@ -71,13 +94,13 @@ export function EcosystemPage() {
                   href="#ecosystem-inquiry"
                   className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
                 >
-                  Partner With Us <ArrowRight className="w-4 h-4" />
+                  {t('Partner With Us', 'Shirikiana Nasi')} <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   to="/collections#upcoming-drops"
                   className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
                 >
-                  Special Drops
+                  {t('Special Drops', 'Matoleo Maalum')}
                 </Link>
               </div>
             </div>
@@ -96,7 +119,7 @@ export function EcosystemPage() {
               <div className="absolute bottom-5 left-5 right-5 text-white pointer-events-none">
                 <p className="text-xs text-neutral-300">PALOWI = Frequency</p>
                 <p className="font-display text-base font-semibold mt-0.5">
-                  Talent · Culture · Special Drops
+                  {t('Talent · Culture · Special Drops', 'Vipaji · Utamaduni · Matoleo Maalum')}
                 </p>
               </div>
             </div>
@@ -114,14 +137,14 @@ export function EcosystemPage() {
                   {featuredArtist.rosterNumber}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5">
-                  Official PALOWI Roster
+                  {t('Official PALOWI Roster', 'Orodha Rasmi ya PALOWI')}
                 </h2>
               </div>
               <Link
                 to={`/artists/${featuredArtist.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a0a0a] hover:underline underline-offset-4 whitespace-nowrap"
               >
-                Open Full Artist EPK <ArrowRight className="w-4 h-4" />
+                {t('Open Full Artist EPK', 'Fungua Wasifu Kamili wa Msanii')} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -165,17 +188,17 @@ export function EcosystemPage() {
 
                   <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[#e4e4e0]">
                     <div>
-                      <p className="text-xs text-[#525252]">Released EP</p>
+                      <p className="text-xs text-[#525252]">{t('Released EP', 'EP Iliyotoka')}</p>
                       <p className="text-sm font-semibold text-[#0a0a0a] mt-0.5">KUTA</p>
                     </div>
                     <div>
-                      <p className="text-xs text-[#525252]">Debut Album (Dev)</p>
+                      <p className="text-xs text-[#525252]">{t('Debut Album (Dev)', 'Albamu ya Kwanza (Inaandaliwa)')}</p>
                       <p className="text-sm font-semibold text-[#0a0a0a] mt-0.5">
                         WALI MAHARAGE
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-[#525252]">Planned Second</p>
+                      <p className="text-xs text-[#525252]">{t('Planned Second', 'Albamu Inayofuata')}</p>
                       <p className="text-sm font-semibold text-[#0a0a0a] mt-0.5">
                         SHAQSTROLOGY
                       </p>
@@ -188,7 +211,7 @@ export function EcosystemPage() {
                     to={`/artists/${featuredArtist.slug}`}
                     className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
                   >
-                    View Artist Profile <ArrowRight className="w-4 h-4" />
+                    {t('View Artist Profile', 'Tazama Wasifu wa Msanii')} <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
                     href={featuredArtist.contact.musicUrl}
@@ -197,7 +220,7 @@ export function EcosystemPage() {
                     className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-5 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
                   >
                     <Music className="w-4 h-4" />
-                    Listen: KUTA
+                    {t('Listen: KUTA', 'Sikiliza: KUTA')}
                   </a>
                 </div>
               </div>
@@ -209,9 +232,11 @@ export function EcosystemPage() {
       {/* 2. Four Managed Divisions: Artists, Creatives, Brands, Athletes */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24">
         <div className="max-w-2xl pb-10 border-b border-[#e4e4e0]">
-          <p className="text-xs font-medium text-[#525252]">Four Representation Pillars</p>
+          <p className="text-xs font-medium text-[#525252]">
+            {t('Four Representation Pillars', 'Nguzo Nne za Uwakilishi')}
+          </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2 text-balance">
-            Who PALOWI Manages &amp; Elevates
+            {t('Who PALOWI Manages & Elevates', 'Wanaosimamiwa na Kuinuliwa na PALOWI')}
           </h2>
         </div>
 
@@ -224,10 +249,10 @@ export function EcosystemPage() {
               <div className="space-y-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="font-mono text-xs tabular-nums text-[#525252]">
-                    {division.index}. Division
+                    {division.index}. {t('Division', 'Kitengo')}
                   </span>
                   <span className="text-xs font-medium text-[#826528]">
-                    PALOWI Management
+                    {t('PALOWI Management', 'Usimamizi wa PALOWI')}
                   </span>
                 </div>
 
@@ -258,7 +283,8 @@ export function EcosystemPage() {
                     onClick={() => setSelectedDivision(division.title)}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a0a0a] underline underline-offset-4"
                   >
-                    Connect with {division.title} Desk <ArrowUpRight className="w-3.5 h-3.5" />
+                    {t(`Connect with ${division.title} Desk`, `Wasiliana na Dawati la ${division.title}`)}{' '}
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
@@ -272,16 +298,19 @@ export function EcosystemPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs font-medium text-[#b8964c]">
-              Meaning + Style + Culture + Message
+              {t('Meaning + Style + Culture + Message', 'Maana + Mtindo + Utamaduni + Ujumbe')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-balance">
-              Special Drops: Album, Festival &amp; Brand Collaborations
+              {t(
+                'Special Drops: Album, Festival & Brand Collaborations',
+                'Matoleo Maalum: Ushirikiano wa Albamu, Tamasha & Chapa'
+              )}
             </h2>
             <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-              PALOWI does not drop constantly. Following strict scarcity discipline, our
-              management roster collaborates directly with our design studio to release
-              numbered Album Drops, Festival Capsules, and Athlete Editions—turning moments
-              in culture into wearable collectibles.
+              {t(
+                'PALOWI does not drop constantly. Following strict scarcity discipline, our management roster collaborates directly with our design studio to release numbered Album Drops, Festival Capsules, and Athlete Editions—turning moments in culture into wearable collectibles.',
+                'PALOWI haitoi matoleo kila mara. Kwa kufuata nidhamu ya uchache, orodha yetu ya vipaji inashirikiana moja kwa moja na studio yetu kutoa matoleo maalum ya albamu, matamasha, na wanamichezo.'
+              )}
             </p>
           </div>
 
@@ -290,7 +319,7 @@ export function EcosystemPage() {
               to="/collections"
               className="inline-flex items-center gap-2 bg-white text-[#0a0a0a] text-xs font-medium px-7 py-4 hover:bg-[#f5f2eb] transition-colors whitespace-nowrap"
             >
-              Explore Drop Architecture <ArrowRight className="w-4 h-4" />
+              {t('Explore Drop Architecture', 'Gundua Muundo wa Matoleo')} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -304,22 +333,29 @@ export function EcosystemPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-5">
             <p className="text-xs font-medium text-[#525252]">
-              Management &amp; Partnerships Desk
+              {t('Management & Partnerships Desk', 'Dawati la Usimamizi & Ushirikiano')}
             </p>
             <h2 className="font-display text-3xl font-bold text-balance">
-              Submit a Representation or Collaboration Brief
+              {t(
+                'Submit a Representation or Collaboration Brief',
+                'Tuma Ombi la Uwakilishi au Ushirikiano'
+              )}
             </h2>
             <p className="text-sm text-[#525252] leading-relaxed">
-              Whether you are an artist preparing an album rollout, a creative director, an
-              athlete building your off-field identity, or a brand seeking a limited
-              collaboration—send your brief directly to our Dar es Salaam studio.
+              {t(
+                'Whether you are an artist preparing an album rollout, a creative director, an athlete building your off-field identity, or a brand seeking a limited collaboration—send your brief directly to our Dar es Salaam studio.',
+                'Iwe ni msanii unayeandaa albamu, mbunifu, mwanamichezo, au chapa inayotafuta ushirikiano wa toleo maalum — tuma maelezo yako moja kwa moja kwenda studio yetu ya Dar es Salaam.'
+              )}
             </p>
             <div className="bg-[#f5f2eb] border border-[#e4e4e0] p-6 space-y-2 text-xs text-[#525252]">
               <p className="font-semibold text-[#0a0a0a]">
-                Expansion Corridor: Tanzania → East Africa → Africa → Global
+                {t(
+                  'Expansion Corridor: Tanzania → East Africa → Africa → Global',
+                  'Dira ya Ukuaji: Tanzania → Afrika Mashariki → Afrika → Dunia'
+                )}
               </p>
               <p>
-                Studio Hours: {brandConfig.contact.studioHours} ·{' '}
+                {t('Studio Hours:', 'Saa za Studio:')} {brandConfig.contact.studioHours} ·{' '}
                 {brandConfig.contact.email}
               </p>
             </div>
@@ -336,7 +372,7 @@ export function EcosystemPage() {
                   htmlFor="eco-division"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Division
+                  {t('Division', 'Kitengo')}
                 </label>
                 <select
                   id="eco-division"
@@ -350,7 +386,10 @@ export function EcosystemPage() {
                     </option>
                   ))}
                   <option value="Special Drop / Festival Collaboration">
-                    Special Drop / Festival Collaboration
+                    {t(
+                      'Special Drop / Festival Collaboration',
+                      'Toleo Maalum / Ushirikiano wa Tamasha'
+                    )}
                   </option>
                 </select>
               </div>
@@ -360,7 +399,7 @@ export function EcosystemPage() {
                   htmlFor="eco-name"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Name / Artist / Brand *
+                  {t('Name / Artist / Brand *', 'Jina / Msanii / Chapa *')}
                 </label>
                 <input
                   id="eco-name"
@@ -372,7 +411,7 @@ export function EcosystemPage() {
                     setApplicantName(e.target.value);
                     if (briefError) setBriefError('');
                   }}
-                  placeholder="Your name or project"
+                  placeholder={t('Your name or project', 'Jina lako au mradi wako')}
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
               </div>
@@ -383,7 +422,7 @@ export function EcosystemPage() {
                 htmlFor="eco-handle"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Instagram Handle or Portfolio Link
+                {t('Instagram Handle or Portfolio Link', 'Jina la Instagram au Kiungo cha Kazi')}
               </label>
               <input
                 id="eco-handle"
@@ -391,7 +430,7 @@ export function EcosystemPage() {
                 maxLength={150}
                 value={portfolioOrHandle}
                 onChange={(e) => setPortfolioOrHandle(e.target.value)}
-                placeholder="@handle or link"
+                placeholder={t('@handle or link', '@jina au kiungo')}
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
@@ -401,7 +440,7 @@ export function EcosystemPage() {
                 htmlFor="eco-brief"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Brief / Goals *
+                {t('Brief / Goals *', 'Maelezo / Malengo *')}
               </label>
               <textarea
                 id="eco-brief"
@@ -413,7 +452,10 @@ export function EcosystemPage() {
                   setBrief(e.target.value);
                   if (briefError) setBriefError('');
                 }}
-                placeholder="Share your upcoming release, campaign, sponsorship goals, or collaboration idea..."
+                placeholder={t(
+                  'Share your upcoming release, campaign, sponsorship goals, or collaboration idea...',
+                  'Shiriki maelezo ya toleo lijalo, kampeni, udhamini, au wazo la ushirikiano...'
+                )}
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
@@ -433,7 +475,7 @@ export function EcosystemPage() {
                 className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
-                Send Brief via WhatsApp
+                {t('Send Brief via WhatsApp', 'Tuma Maelezo kupitia WhatsApp')}
               </a>
               <a
                 href={emailUrl}
@@ -441,7 +483,7 @@ export function EcosystemPage() {
                 className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
-                Send via Email
+                {t('Send via Email', 'Tuma kwa Barua Pepe')}
               </a>
             </div>
           </form>

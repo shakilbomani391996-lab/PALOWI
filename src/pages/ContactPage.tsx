@@ -8,12 +8,21 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function ContactPage() {
+  const { isSw, t } = useLanguage();
+
   useDocumentTitle(
-    'Contact – PALOWI | Studio Orders & Talent Management',
-    'Connect with PALOWI via WhatsApp, Instagram, or official email for streetwear orders, artist/athlete management, and brand collaborations.'
+    t(
+      'Contact – PALOWI | Studio Orders & Talent Management',
+      'Mawasiliano – PALOWI | Oda za Studio & Usimamizi wa Vipaji'
+    ),
+    t(
+      'Connect with PALOWI via WhatsApp, Instagram, or official email for streetwear orders, artist/athlete management, and brand collaborations.',
+      'Wasiliana na PALOWI kupitia WhatsApp, Instagram, au barua pepe rasmi kwa oda za mavazi, usimamizi wa wasanii/wanamichezo, na ushirikiano wa chapa.'
+    )
   );
 
   const [copiedField, setCopiedField] = useState<string>('');
@@ -32,7 +41,9 @@ export function ContactPage() {
     }
   };
 
-  const composedText = `Hello PALOWI Studio,\n\nName: ${name.trim() || 'Guest'}\nTopic: ${topic}\n\n${message.trim()}`;
+  const composedText = isSw
+    ? `Habari Studio ya PALOWI,\n\nJina: ${name.trim() || 'Mgeni'}\nMada: ${topic}\n\n${message.trim()}`
+    : `Hello PALOWI Studio,\n\nName: ${name.trim() || 'Guest'}\nTopic: ${topic}\n\n${message.trim()}`;
 
   const whatsappDirect = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(composedText)}`;
   const mailtoDirect = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(`[PALOWI] ${topic}`)}&body=${encodeURIComponent(composedText)}`;
@@ -40,7 +51,12 @@ export function ContactPage() {
   const handleComposerSend = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!message.trim()) {
       e.preventDefault();
-      setFormError('Please enter your message before launching WhatsApp or Email.');
+      setFormError(
+        t(
+          'Please enter your message before launching WhatsApp or Email.',
+          'Tafadhali andika ujumbe wako kabla ya kufungua WhatsApp au Barua Pepe.'
+        )
+      );
       return;
     }
     setFormError('');
@@ -51,14 +67,19 @@ export function ContactPage() {
       {/* Header */}
       <div className="max-w-2xl pb-12 border-b border-[#e4e4e0]">
         <p className="text-xs font-medium text-[#525252]">
-          PALOWI Studio &amp; Management Desk · Dar es Salaam, Tanzania
+          {t(
+            'PALOWI Studio & Management Desk · Dar es Salaam, Tanzania',
+            'Studio ya PALOWI & Dawati la Usimamizi · Dar es Salaam, Tanzania'
+          )}
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold mt-3 tracking-tight">
-          Contact &amp; Direct Desk
+          {t('Contact & Direct Desk', 'Mawasiliano & Dawati la Moja kwa Moja')}
         </h1>
         <p className="text-base text-[#525252] mt-4 leading-relaxed">
-          Reach our studio directly for garment orders, sizing guidance, or Artist,
-          Creative, Brand, and Athlete management inquiries. Stay PALOWI.
+          {t(
+            'Reach our studio directly for garment orders, sizing guidance, or Artist, Creative, Brand, and Athlete management inquiries. Stay PALOWI.',
+            'Wasiliana na studio yetu moja kwa moja kwa oda za mavazi, ushauri wa saizi, au maswali ya usimamizi wa Wasanii, Wabunifu, Chapa, na Wanamichezo. Stay PALOWI.'
+          )}
         </p>
       </div>
 
@@ -68,10 +89,12 @@ export function ContactPage() {
         <div className="border border-[#e4e4e0] p-7 flex flex-col justify-between space-y-6 bg-white">
           <div className="space-y-3">
             <MessageCircle className="w-5 h-5 text-[#0a0a0a]" />
-            <h2 className="font-display text-xl font-bold">WhatsApp Studio</h2>
+            <h2 className="font-display text-xl font-bold">{t('WhatsApp Studio', 'Studio ya WhatsApp')}</h2>
             <p className="text-sm text-[#525252] leading-relaxed">
-              Fastest channel for placing garment orders, confirming stock, and booking
-              management consultations.
+              {t(
+                'Fastest channel for placing garment orders, confirming stock, and booking management consultations.',
+                'Njia ya haraka zaidi ya kuagiza mavazi, kuthibitisha upatikanaji, na kupanga mazungumzo ya usimamizi.'
+              )}
             </p>
             <p className="font-mono text-xs text-[#0a0a0a] pt-1 tabular-nums">
               <a
@@ -89,14 +112,14 @@ export function ContactPage() {
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#0a0a0a] text-white text-xs font-medium py-3 px-4 hover:bg-neutral-800 transition-colors whitespace-nowrap"
             >
-              Chat Now <ArrowUpRight className="w-3.5 h-3.5" />
+              {t('Chat Now', 'Zungumza Sasa')} <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <button
               type="button"
               onClick={() =>
                 handleCopy(brandConfig.contact.whatsappDisplay, 'whatsapp')
               }
-              aria-label="Copy WhatsApp number"
+              aria-label={t('Copy WhatsApp number', 'Nakili namba ya WhatsApp')}
               className="p-3 border border-[#e4e4e0] hover:border-[#0a0a0a] transition-colors"
             >
               {copiedField === 'whatsapp' ? (
@@ -114,8 +137,10 @@ export function ContactPage() {
             <Instagram className="w-5 h-5 text-[#0a0a0a]" />
             <h2 className="font-display text-xl font-bold">Instagram</h2>
             <p className="text-sm text-[#525252] leading-relaxed">
-              Follow editorial lookbooks, upcoming limited drop announcements, and
-              PALOWI-managed artists, athletes, and creatives.
+              {t(
+                'Follow editorial lookbooks, upcoming limited drop announcements, and PALOWI-managed artists, athletes, and creatives.',
+                'Fuatilia picha za muonekano, matangazo ya matoleo mapya, na wasanii, wanamichezo, pamoja na wabunifu wa PALOWI.'
+              )}
             </p>
             <p className="font-mono text-xs text-[#0a0a0a] pt-1">
               {brandConfig.contact.instagramHandle}
@@ -127,7 +152,7 @@ export function ContactPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium py-3 px-4 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
           >
-            Follow {brandConfig.contact.instagramHandle}{' '}
+            {t('Follow', 'Tufuate')} {brandConfig.contact.instagramHandle}{' '}
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -136,10 +161,12 @@ export function ContactPage() {
         <div className="border border-[#e4e4e0] p-7 flex flex-col justify-between space-y-6 bg-white">
           <div className="space-y-3">
             <Mail className="w-5 h-5 text-[#0a0a0a]" />
-            <h2 className="font-display text-xl font-bold">Official Email</h2>
+            <h2 className="font-display text-xl font-bold">{t('Official Email', 'Barua Pepe Rasmi')}</h2>
             <p className="text-sm text-[#525252] leading-relaxed">
-              For talent representation, brand collaborations, festival &amp; album drops,
-              and global press inquiries.
+              {t(
+                'For talent representation, brand collaborations, festival & album drops, and global press inquiries.',
+                'Kwa uwakilishi wa vipaji, ushirikiano wa chapa, matoleo ya albamu na matamasha, na maswali ya habari.'
+              )}
             </p>
             <p className="font-mono text-xs text-[#0a0a0a] pt-1">
               {brandConfig.contact.email}
@@ -150,12 +177,12 @@ export function ContactPage() {
               href={`mailto:${brandConfig.contact.email}`}
               className="flex-1 inline-flex items-center justify-center gap-1.5 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium py-3 px-4 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
             >
-              Send Email <ArrowUpRight className="w-3.5 h-3.5" />
+              {t('Send Email', 'Tuma Barua Pepe')} <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <button
               type="button"
               onClick={() => handleCopy(brandConfig.contact.email, 'email')}
-              aria-label="Copy official email"
+              aria-label={t('Copy official email', 'Nakili barua pepe rasmi')}
               className="p-3 border border-[#e4e4e0] hover:border-[#0a0a0a] transition-colors"
             >
               {copiedField === 'email' ? (
@@ -172,11 +199,13 @@ export function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-14">
         <div className="lg:col-span-7">
           <h2 className="font-display text-2xl font-bold mb-2">
-            Prepare a Direct Studio Message
+            {t('Prepare a Direct Studio Message', 'Andaa Ujumbe wa Moja kwa Moja Kwenda Studio')}
           </h2>
           <p className="text-sm text-[#525252] mb-6">
-            Compose your order question or management inquiry below and launch it directly
-            in WhatsApp or your email app.
+            {t(
+              'Compose your order question or management inquiry below and launch it directly in WhatsApp or your email app.',
+              'Andika swali lako la oda au ombi la usimamizi hapa chini na ulitume moja kwa moja kupitia WhatsApp au barua pepe.'
+            )}
           </p>
 
           <form
@@ -190,7 +219,7 @@ export function ContactPage() {
                   htmlFor="contact-name"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Your Name
+                  {t('Your Name', 'Jina Lako')}
                 </label>
                 <input
                   id="contact-name"
@@ -198,7 +227,7 @@ export function ContactPage() {
                   maxLength={100}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t('Your name', 'Jina lako')}
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
               </div>
@@ -208,7 +237,7 @@ export function ContactPage() {
                   htmlFor="contact-topic"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Inquiry Topic
+                  {t('Inquiry Topic', 'Mada ya Swali')}
                 </label>
                 <select
                   id="contact-topic"
@@ -216,16 +245,16 @@ export function ContactPage() {
                   onChange={(e) => setTopic(e.target.value)}
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 >
-                  <option value="Order & Sizing">Order &amp; Sizing</option>
-                  <option value="Delivery & Dispatch">Delivery &amp; Dispatch</option>
+                  <option value="Order & Sizing">{t('Order & Sizing', 'Oda & Saizi')}</option>
+                  <option value="Delivery & Dispatch">{t('Delivery & Dispatch', 'Usafirishaji & Uwasilishaji')}</option>
                   <option value="Artist & Musician Management">
-                    Artist &amp; Musician Management
+                    {t('Artist & Musician Management', 'Usimamizi wa Wasanii & Wanamuziki')}
                   </option>
                   <option value="Creatives & Athlete Representation">
-                    Creatives &amp; Athlete Representation
+                    {t('Creatives & Athlete Representation', 'Uwakilishi wa Wabunifu & Wanamichezo')}
                   </option>
                   <option value="Brand Collaboration & Special Drops">
-                    Brand Collaboration &amp; Special Drops
+                    {t('Brand Collaboration & Special Drops', 'Ushirikiano wa Chapa & Matoleo Maalum')}
                   </option>
                 </select>
               </div>
@@ -236,7 +265,7 @@ export function ContactPage() {
                 htmlFor="contact-message"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Message *
+                {t('Message *', 'Ujumbe *')}
               </label>
               <textarea
                 id="contact-message"
@@ -248,7 +277,10 @@ export function ContactPage() {
                   setMessage(e.target.value);
                   if (formError) setFormError('');
                 }}
-                placeholder="Tell us the garment, size, or talent/brand collaboration details..."
+                placeholder={t(
+                  'Tell us the garment, size, or talent/brand collaboration details...',
+                  'Tuambie vazi, saizi, au maelezo ya ushirikiano...'
+                )}
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
@@ -268,7 +300,7 @@ export function ContactPage() {
                 className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
-                Send via WhatsApp
+                {t('Send via WhatsApp', 'Tuma kupitia WhatsApp')}
               </a>
               <a
                 href={mailtoDirect}
@@ -276,7 +308,7 @@ export function ContactPage() {
                 className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
-                Open in Email App
+                {t('Open in Email App', 'Fungua Kwenye Barua Pepe')}
               </a>
             </div>
             <span className="sr-only" aria-live="polite">
@@ -287,30 +319,34 @@ export function ContactPage() {
 
         <div className="lg:col-span-5 bg-[#f5f2eb] border border-[#e4e4e0] p-8 space-y-6 self-start">
           <h3 className="font-display text-xl font-bold">
-            Dispatch &amp; Ecosystem Notes
+            {t('Dispatch & Ecosystem Notes', 'Maelezo ya Usafirishaji & Mfumo')}
           </h3>
           <div className="space-y-4 text-sm text-[#525252] leading-relaxed">
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                Around Dar es Salaam — TZS 3,000
+                {t('Around Dar es Salaam — TZS 3,000', 'Ndani ya Dar es Salaam — TZS 3,000')}
               </p>
               <p className="mt-1">
-                Same-day or next-day rider dispatch across Dar es Salaam once your order
-                is confirmed with the studio on WhatsApp.
+                {t(
+                  'Same-day or next-day rider dispatch across Dar es Salaam once your order is confirmed with the studio on WhatsApp.',
+                  'Usafirishaji wa siku hiyohiyo au siku inayofuata ndani ya Dar es Salaam mara tu oda yako itakapothibitishwa na studio kupitia WhatsApp.'
+                )}
               </p>
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                Outside Dar es Salaam — TZS 10,000
+                {t('Outside Dar es Salaam — TZS 10,000', 'Nje ya Dar es Salaam — TZS 10,000')}
               </p>
               <p className="mt-1">
-                Reliable parcel dispatch to Arusha, Mwanza, Dodoma, Zanzibar, and across
-                regions outside Dar es Salaam.
+                {t(
+                  'Reliable parcel dispatch to Arusha, Mwanza, Dodoma, Zanzibar, and across regions outside Dar es Salaam.',
+                  'Usafirishaji wa kuaminika wa vifurushi kwenda Arusha, Mwanza, Dodoma, Zanzibar, na mikoa mingine nje ya Dar es Salaam.'
+                )}
               </p>
             </div>
             <div>
               <p className="text-xs font-semibold text-[#0a0a0a]">
-                Management &amp; Studio Hours
+                {t('Management & Studio Hours', 'Saa za Studio & Usimamizi')}
               </p>
               <p className="mt-1">
                 {brandConfig.contact.studioLocation} · {brandConfig.contact.studioHours}

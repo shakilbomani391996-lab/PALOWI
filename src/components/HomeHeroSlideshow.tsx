@@ -73,7 +73,7 @@ export function HomeHeroSlideshow() {
               alt=""
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'low'}
-              className={`absolute inset-0 h-full w-full bg-[#292826] ${slide.framing} ${
+              className={`absolute inset-0 h-full w-full bg-[#1a1a1d] ${slide.framing} ${
                 index === current ? `z-10 ${previous >= 0 ? 'home-hero-slide-enter' : ''}` : index === previous ? '' : 'invisible'
               }`}
             />
@@ -84,13 +84,15 @@ export function HomeHeroSlideshow() {
 
       <div className="absolute inset-x-4 top-[clamp(15rem,76vw,26rem)] z-20 flex items-end justify-between gap-3 sm:inset-x-6 lg:inset-x-auto lg:top-auto lg:right-12 lg:bottom-10 lg:gap-6">
         <div>
-          <p className="text-xs font-semibold text-[#e1c47c]">Script Collection · Studio Drop</p>
+          <p className="text-xs font-semibold text-[#5c8dff] tracking-[0.04em]">
+            Script Collection · Studio Drop
+          </p>
           <p aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true" className="mt-1 font-mono text-xs tabular-nums text-white">
             <span aria-hidden="true">{String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
             <span className="sr-only">Photo {current + 1} of {slides.length}: {slides[current].description}</span>
           </p>
         </div>
-        <div role="group" aria-label="Background slideshow controls" className="flex shrink-0 divide-x divide-white/25 border border-white/40 bg-[#151515]/90">
+        <div role="group" aria-label="Background slideshow controls" className="flex shrink-0 divide-x divide-white/25 border border-white/35 bg-[#050506]/90">
           <button type="button" className={controlClass} aria-label="Previous photo" onClick={() => navigate(-1)}>
             <ChevronLeft aria-hidden="true" className="size-4" />
           </button>

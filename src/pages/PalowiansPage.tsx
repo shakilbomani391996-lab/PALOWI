@@ -3,36 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Instagram, Mail, MessageCircle } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
 import { roster } from '../data/roster';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
 import { WaveformMark } from '../components/WaveformMark';
-
-const communityPillars = [
-  {
-    index: '01',
-    title: 'Early Drop Access',
-    detail:
-      'Direct studio notifications on limited Script Collection restocks and upcoming Life Frequency, PALOWI Luxury, and Special Drops.',
-  },
-  {
-    index: '02',
-    title: 'Sound & Studio Sessions',
-    detail:
-      'Invitations to Dar es Salaam listening rooms, creative pop-ups, and music rollouts with PALOWI roster talent including Shakil G.I.G.',
-  },
-  {
-    index: '03',
-    title: 'Creative & Visual Exchange',
-    detail:
-      'A direct bridge for stylists, photographers, filmmakers, and athletes ready to collaborate on campaigns and cultural storytelling.',
-  },
-  {
-    index: '04',
-    title: 'Code of the Wave',
-    detail:
-      'Every PALOWIAN moves with balance through ups and downs: Stay strong, stay loving, stay wise, stay real, stay PALOWI.',
-  },
-] as const;
 
 const communityLooks = [
   {
@@ -58,31 +32,74 @@ const communityLooks = [
 ] as const;
 
 const roleOptions = [
-  'Wearer & Supporter',
-  'Artist / Musician',
-  'Creative / Photographer / Stylist',
-  'Athlete',
-  'Brand / Cultural Organizer',
+  { en: 'Wearer & Supporter', sw: 'Mvaaji & Mfuasi' },
+  { en: 'Artist / Musician', sw: 'Msanii / Mwanamuziki' },
+  { en: 'Creative / Photographer / Stylist', sw: 'Mbunifu / Mpiga Picha / Mwanamitindo' },
+  { en: 'Athlete', sw: 'Mwanamichezo' },
+  { en: 'Brand / Cultural Organizer', sw: 'Chapa / Mratibu wa Utamaduni' },
 ] as const;
 
 const cityOptions = [
-  'Dar es Salaam',
-  'Arusha',
-  'Mwanza',
-  'Dodoma',
-  'Zanzibar',
-  'East Africa',
-  'Diaspora / Global',
+  { en: 'Dar es Salaam', sw: 'Dar es Salaam' },
+  { en: 'Arusha', sw: 'Arusha' },
+  { en: 'Mwanza', sw: 'Mwanza' },
+  { en: 'Dodoma', sw: 'Dodoma' },
+  { en: 'Zanzibar', sw: 'Zanzibar' },
+  { en: 'East Africa', sw: 'Afrika Mashariki' },
+  { en: 'Diaspora / Global', sw: 'Diaspora / Nje ya Nchi' },
 ] as const;
 
 export function PalowiansPage() {
+  const { isSw, t } = useLanguage();
+
   useDocumentTitle(
-    'PALOWIANS – Community Space | Stay True, Stay You',
-    'Join PALOWIANS — the official community space uniting streetwear wearers, artists, creatives, and athletes under Passion, Love, and Wisdom.'
+    t(
+      'PALOWIANS – Community Space | Stay True, Stay You',
+      'PALOWIANS – Eneo la Jamii | Stay True, Stay You'
+    ),
+    t(
+      'Join PALOWIANS — the official community space uniting streetwear wearers, artists, creatives, and athletes under Passion, Love, and Wisdom.',
+      'Jiunge na PALOWIANS — jumuiya rasmi inayowaunganisha wapenzi wa mavazi ya mtaa, wasanii, wabunifu, na wanamichezo chini ya Shauku, Upendo, na Hekima.'
+    )
   );
 
-  const [role, setRole] = useState<string>(roleOptions[0]);
-  const [city, setCity] = useState<string>(cityOptions[0]);
+  const communityPillars = [
+    {
+      index: '01',
+      title: t('Early Drop Access', 'Taarifa za Mapema za Matoleo'),
+      detail: t(
+        'Direct studio notifications on limited Script Collection restocks and upcoming Life Frequency, PALOWI Luxury, and Special Drops.',
+        'Taarifa za moja kwa moja kutoka studio kuhusu bidhaa mpya za Script Collection na matoleo yajayo ya Life Frequency, PALOWI Luxury, na Special Drops.'
+      ),
+    },
+    {
+      index: '02',
+      title: t('Sound & Studio Sessions', 'Vikao vya Muziki & Studio'),
+      detail: t(
+        'Invitations to Dar es Salaam listening rooms, creative pop-ups, and music rollouts with PALOWI roster talent including Shakil G.I.G.',
+        'Mialiko ya usikilizaji wa muziki Dar es Salaam, pop-ups za ubunifu, na uzinduzi wa kazi pamoja na wasanii wa PALOWI akiwemo Shakil G.I.G.'
+      ),
+    },
+    {
+      index: '03',
+      title: t('Creative & Visual Exchange', 'Ushirikiano wa Ubunifu & Picha'),
+      detail: t(
+        'A direct bridge for stylists, photographers, filmmakers, and athletes ready to collaborate on campaigns and cultural storytelling.',
+        'Daraja la moja kwa moja kwa wanamitindo, wapiga picha, watengeneza filamu, na wanamichezo wanaotaka kushirikiana kwenye kampeni za utamaduni.'
+      ),
+    },
+    {
+      index: '04',
+      title: t('Code of the Wave', 'Kanuni ya Wimbi'),
+      detail: t(
+        'Every PALOWIAN moves with balance through ups and downs: Stay strong, stay loving, stay wise, stay real, stay PALOWI.',
+        'Kila mwana-PALOWIANS anatembea kwa msimamo katika kupanda na kushuka: Kaa imara, kaa na upendo, kaa na hekima, stay PALOWI.'
+      ),
+    },
+  ];
+
+  const [role, setRole] = useState<string>(roleOptions[0].en);
+  const [city, setCity] = useState<string>(cityOptions[0].en);
   const [memberName, setMemberName] = useState('');
   const [instagramHandle, setInstagramHandle] = useState('');
   const [note, setNote] = useState('');
@@ -90,7 +107,9 @@ export function PalowiansPage() {
 
   const inauguralArtist = roster[0];
 
-  const checkInMessage = `Hello PALOWI Studio — PALOWIANS Community Check-In,\n\nName: ${memberName.trim() || 'Not specified'}\nRole: ${role}\nLocation: ${city}\nInstagram: ${instagramHandle.trim() || 'Not specified'}\n\nNote:\n${note.trim()}`;
+  const checkInMessage = isSw
+    ? `Habari Studio ya PALOWI — Usajili wa Jamii ya PALOWIANS,\n\nJina: ${memberName.trim() || 'Halijawekwa'}\nNafasi: ${role}\nMji / Eneo: ${city}\nInstagram: ${instagramHandle.trim() || 'Halijawekwa'}\n\nUjumbe:\n${note.trim()}`
+    : `Hello PALOWI Studio — PALOWIANS Community Check-In,\n\nName: ${memberName.trim() || 'Not specified'}\nRole: ${role}\nLocation: ${city}\nInstagram: ${instagramHandle.trim() || 'Not specified'}\n\nNote:\n${note.trim()}`;
 
   const whatsappCheckInUrl = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(checkInMessage)}`;
   const emailCheckInUrl = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(`[PALOWIANS Check-In] ${role} — ${city}`)}&body=${encodeURIComponent(checkInMessage)}`;
@@ -98,7 +117,12 @@ export function PalowiansPage() {
   const handleCheckInSubmit = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!memberName.trim() || !note.trim()) {
       e.preventDefault();
-      setFormError('Please enter your name and a short note before sending your check-in.');
+      setFormError(
+        t(
+          'Please enter your name and a short note before sending your check-in.',
+          'Tafadhali weka jina lako na ujumbe mfupi kabla ya kutuma.'
+        )
+      );
       return;
     }
     setFormError('');
@@ -112,7 +136,10 @@ export function PalowiansPage() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
             <div className="space-y-6">
               <p className="text-xs font-medium text-[#826528]">
-                PALOWIANS · Official Community Space · Est. 2021
+                {t(
+                  'PALOWIANS · Official Community Space · Est. 2021',
+                  'PALOWIANS · Eneo Rasmi la Jamii · Tangu 2021'
+                )}
               </p>
               <h1
                 className="font-display font-bold tracking-tight leading-[0.98] text-[#0a0a0a] text-balance"
@@ -120,15 +147,16 @@ export function PalowiansPage() {
               >
                 PALOWIANS.
                 <br />
-                Wear the Frequency.
+                {t('Wear the Frequency.', 'Vaa Wimbi la Maisha.')}
               </h1>
               <p className="text-base sm:text-lg text-[#525252] leading-relaxed max-w-2xl">
-                <strong className="text-[#0a0a0a] font-semibold">PALOWIANS</strong> is the
-                living circle behind the label—uniting supporters, hip-hop artists,
-                visual creatives, and disciplined athletes from Dar es Salaam to the world
-                under{' '}
+                <strong className="text-[#0a0a0a] font-semibold">PALOWIANS</strong>{' '}
+                {t(
+                  'is the living circle behind the label—uniting supporters, hip-hop artists, visual creatives, and disciplined athletes from Dar es Salaam to the world under ',
+                  'ni jamii iliyo nyuma ya chapa — ikiwaunganisha wafuasi, wasanii wa muziki, wabunifu wa picha, na wanamichezo kutoka Dar es Salaam hadi duniani chini ya '
+                )}
                 <strong className="text-[#0a0a0a] font-semibold">
-                  Passion, Love, and Wisdom
+                  {t('Passion, Love, and Wisdom', 'Shauku, Upendo, na Hekima')}
                 </strong>
                 .
               </p>
@@ -138,7 +166,7 @@ export function PalowiansPage() {
                   href="#join-palowians"
                   className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-7 py-4 hover:bg-neutral-800 transition-colors whitespace-nowrap shrink-0"
                 >
-                  Join PALOWIANS Circle <ArrowRight className="w-4 h-4" />
+                  {t('Join PALOWIANS Circle', 'Jiunge na PALOWIANS')} <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href={brandConfig.contact.instagramUrl}
@@ -147,7 +175,7 @@ export function PalowiansPage() {
                   className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-4 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap shrink-0"
                 >
                   <Instagram className="w-4 h-4" />
-                  Follow {brandConfig.contact.instagramHandle}
+                  {t('Follow', 'Tufuate')} {brandConfig.contact.instagramHandle}
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -174,7 +202,7 @@ export function PalowiansPage() {
                 <div>
                   <p className="text-xs text-[#b8964c] font-medium">JIVIKE UPALOWI</p>
                   <p className="font-display text-base font-semibold mt-0.5">
-                    Script Collection · Community Uniform
+                    {t('Script Collection · Community Uniform', 'Script Collection · Vazi la Jamii')}
                   </p>
                 </div>
                 <span className="font-mono text-xs text-neutral-200 shrink-0">
@@ -190,9 +218,11 @@ export function PalowiansPage() {
       <section className="bg-[#f5f2eb] border-b border-[#e4e4e0]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
           <div className="max-w-2xl pb-10 border-b border-[#0a0a0a]/15">
-            <p className="text-xs font-medium text-[#826528]">Community Culture</p>
+            <p className="text-xs font-medium text-[#826528]">
+              {t('Community Culture', 'Utamaduni wa Jamii')}
+            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5 text-balance">
-              What It Means to Be a PALOWIAN
+              {t('What It Means to Be a PALOWIAN', 'Maana ya Kuwa Mwana-PALOWIANS')}
             </h2>
           </div>
 
@@ -225,14 +255,14 @@ export function PalowiansPage() {
               JIVIKE UPALOWI · {brandConfig.contact.instagramHandle}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5">
-              Worn by the Community
+              {t('Worn by the Community', 'Ikivaliwa na Jamii Yetu')}
             </h2>
           </div>
           <Link
             to="/shop"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a0a0a] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
           >
-            Shop Script Collection <ArrowRight className="w-4 h-4" />
+            {t('Shop Script Collection', 'Nunua Script Collection')} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -266,16 +296,22 @@ export function PalowiansPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs font-medium text-[#b8964c]">
-              Music &amp; Culture · Dar es Salaam
+              {t('Music & Culture · Dar es Salaam', 'Muziki & Utamaduni · Dar es Salaam')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-balance">
               {brandConfig.sloganFrequency}
             </h2>
             <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
-              PALOWIANS extends beyond clothing into music, storytelling, and creative
-              entrepreneurship—championed by inaugural roster artist{' '}
+              {t(
+                'PALOWIANS extends beyond clothing into music, storytelling, and creative entrepreneurship—championed by inaugural roster artist ',
+                'PALOWIANS inavuka mipaka ya mavazi hadi kwenye muziki, usimulizi wa hadithi, na ujasiriamali wa kibunifu — ukiongozwa na msanii wetu wa kwanza '
+              )}
               <strong className="text-white">{inauguralArtist?.stageName}</strong>{' '}
-              ({inauguralArtist?.nameMeaning}) and our wider network of Tanzanian creatives.
+              ({inauguralArtist?.nameMeaning}){' '}
+              {t(
+                'and our wider network of Tanzanian creatives.',
+                'na mtandao wetu mpana wa wabunifu wa Tanzania.'
+              )}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               {brandConfig.philosophy.pillars.map((pillar) => (
@@ -295,14 +331,15 @@ export function PalowiansPage() {
                 to={`/artists/${inauguralArtist.slug}`}
                 className="inline-flex items-center gap-2 bg-white text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f5f2eb] transition-colors whitespace-nowrap"
               >
-                Explore {inauguralArtist.stageName} <ArrowRight className="w-4 h-4" />
+                {t(`Explore ${inauguralArtist.stageName}`, `Mjue ${inauguralArtist.stageName}`)}{' '}
+                <ArrowRight className="w-4 h-4" />
               </Link>
             )}
             <Link
               to="/about"
               className="inline-flex items-center gap-2 border border-white/40 text-white text-xs font-medium px-6 py-3.5 hover:border-white transition-colors whitespace-nowrap"
             >
-              Read Brand Bible
+              {t('Read Brand Bible', 'Soma Mwongozo wa Chapa')}
             </Link>
           </div>
         </div>
@@ -316,22 +353,29 @@ export function PalowiansPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-5">
             <p className="text-xs font-medium text-[#826528]">
-              Join PALOWIANS · Direct Studio Circle
+              {t('Join PALOWIANS · Direct Studio Circle', 'Jiunge na PALOWIANS · Duara la Studio')}
             </p>
             <h2 className="font-display text-3xl font-bold text-balance">
-              Check In With the PALOWI Community
+              {t('Check In With the PALOWI Community', 'Ungana na Jamii ya PALOWI')}
             </h2>
             <p className="text-sm text-[#525252] leading-relaxed">
-              Introduce yourself to the Dar es Salaam studio for early drop notifications,
-              listening session invites, creative meetups, or to share how you wear PALOWI.
+              {t(
+                'Introduce yourself to the Dar es Salaam studio for early drop notifications, listening session invites, creative meetups, or to share how you wear PALOWI.',
+                'Jitambulishe kwa studio ya Dar es Salaam ili kupata taarifa za mapema za matoleo, mialiko ya vikao vya muziki, mikutano ya wabunifu, au kushiriki muonekano wako wa PALOWI.'
+              )}
             </p>
             <div className="bg-[#f5f2eb] border border-[#e4e4e0] p-6 space-y-2 text-xs text-[#525252]">
               <p className="font-semibold text-[#0a0a0a]">
-                Tag {brandConfig.contact.instagramHandle} on Instagram
+                {t(
+                  `Tag ${brandConfig.contact.instagramHandle} on Instagram`,
+                  `Tu-tag ${brandConfig.contact.instagramHandle} Instagram`
+                )}
               </p>
               <p>
-                Share your fit with #JivikeUpalowi or #StayPALOWI to connect with the
-                community.
+                {t(
+                  'Share your fit with #JivikeUpalowi or #StayPALOWI to connect with the community.',
+                  'Shiriki muonekano wako kwa #JivikeUpalowi au #StayPALOWI kuungana na jamii.'
+                )}
               </p>
             </div>
           </div>
@@ -347,7 +391,7 @@ export function PalowiansPage() {
                   htmlFor="palowians-role"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Community Role
+                  {t('Community Role', 'Nafasi Yako')}
                 </label>
                 <select
                   id="palowians-role"
@@ -356,8 +400,8 @@ export function PalowiansPage() {
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 >
                   {roleOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
+                    <option key={option.en} value={option.en}>
+                      {isSw ? option.sw : option.en}
                     </option>
                   ))}
                 </select>
@@ -368,7 +412,7 @@ export function PalowiansPage() {
                   htmlFor="palowians-city"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  City / Region
+                  {t('City / Region', 'Mji / Mkoa')}
                 </label>
                 <select
                   id="palowians-city"
@@ -377,8 +421,8 @@ export function PalowiansPage() {
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 >
                   {cityOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
+                    <option key={option.en} value={option.en}>
+                      {isSw ? option.sw : option.en}
                     </option>
                   ))}
                 </select>
@@ -391,7 +435,7 @@ export function PalowiansPage() {
                   htmlFor="palowians-name"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Your Name *
+                  {t('Your Name *', 'Jina Lako *')}
                 </label>
                 <input
                   id="palowians-name"
@@ -403,7 +447,7 @@ export function PalowiansPage() {
                     setMemberName(e.target.value);
                     if (formError) setFormError('');
                   }}
-                  placeholder="Your name"
+                  placeholder={t('Your name', 'Jina lako')}
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
               </div>
@@ -413,7 +457,7 @@ export function PalowiansPage() {
                   htmlFor="palowians-ig"
                   className="block text-xs font-medium text-[#525252] mb-1.5"
                 >
-                  Instagram Handle (Optional)
+                  {t('Instagram Handle (Optional)', 'Jina la Instagram (Si lazima)')}
                 </label>
                 <input
                   id="palowians-ig"
@@ -421,7 +465,7 @@ export function PalowiansPage() {
                   maxLength={80}
                   value={instagramHandle}
                   onChange={(e) => setInstagramHandle(e.target.value)}
-                  placeholder="@username"
+                  placeholder={t('@username', '@jina_lako')}
                   className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
                 />
               </div>
@@ -432,7 +476,7 @@ export function PalowiansPage() {
                 htmlFor="palowians-note"
                 className="block text-xs font-medium text-[#525252] mb-1.5"
               >
-                Your Story / Message *
+                {t('Your Story / Message *', 'Hadithi / Ujumbe Wako *')}
               </label>
               <textarea
                 id="palowians-note"
@@ -444,7 +488,10 @@ export function PalowiansPage() {
                   setNote(e.target.value);
                   if (formError) setFormError('');
                 }}
-                placeholder="Tell us what PALOWI means to you, your creative craft, or drop updates you want to hear about..."
+                placeholder={t(
+                  'Tell us what PALOWI means to you, your creative craft, or drop updates you want to hear about...',
+                  'Tuambie PALOWI ina maana gani kwako, sanaa yako, au matoleo unayotaka kufuatilia...'
+                )}
                 className="w-full border border-[#e4e4e0] bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0a0a0a]"
               />
             </div>
@@ -464,7 +511,7 @@ export function PalowiansPage() {
                 className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
-                Check In via WhatsApp
+                {t('Check In via WhatsApp', 'Jiunge kupitia WhatsApp')}
               </a>
               <a
                 href={emailCheckInUrl}
@@ -472,7 +519,7 @@ export function PalowiansPage() {
                 className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <Mail className="w-4 h-4" />
-                Send via Email
+                {t('Send via Email', 'Tuma kwa Barua Pepe')}
               </a>
             </div>
           </form>

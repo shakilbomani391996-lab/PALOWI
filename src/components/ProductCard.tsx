@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import type { Product } from '../data/products';
 import { formatTZS } from '../utils/formatters';
 import { EditorialImage } from './EditorialImage';
@@ -8,8 +9,17 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { t } = useLanguage();
   const primaryImage = product.images[0];
   const secondaryImage = product.images[1] || product.images[0];
+
+  const translatedNote = product.editionNote
+    ? product.editionNote === 'Available Now'
+      ? t('Available Now', 'Inapatikana Sasa')
+      : product.editionNote === 'Full Set'
+        ? t('Full Set', 'Seti Kamili')
+        : product.editionNote
+    : '';
 
   return (
     <article className="group flex flex-col transition-transform duration-200 hover:-translate-y-0.5">
@@ -33,9 +43,12 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex items-center justify-between gap-2 text-xs text-[#525252]">
           <span className="truncate">
             {product.collectionName}
-            {product.editionNote ? ` · ${product.editionNote}` : ''}
+            {translatedNote ? ` · ${translatedNote}` : ''}
           </span>
-          <div className="flex items-center gap-1.5 shrink-0" aria-label="Available colours">
+          <div
+            className="flex items-center gap-1.5 shrink-0"
+            aria-label={t('Available colours', 'Rangi zinazopatikana')}
+          >
             {product.colors.map((color) => (
               <span
                 key={color.name}

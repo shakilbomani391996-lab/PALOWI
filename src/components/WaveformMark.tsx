@@ -6,8 +6,8 @@ interface WaveformMarkProps {
 
 export function WaveformMark({
   className = 'w-full max-w-[320px] h-10',
-  strokeColor = '#0a0a0a',
-  accentColor = '#b8964c',
+  strokeColor = '#050506',
+  accentColor = '#0047ff',
 }: WaveformMarkProps) {
   return (
     <svg

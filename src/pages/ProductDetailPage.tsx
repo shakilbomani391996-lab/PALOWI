@@ -12,6 +12,7 @@ import {
 import { brandConfig } from '../data/brandConfig';
 import { getProductBySlug, products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { buildSingleItemWhatsAppUrl, formatTZS } from '../utils/formatters';
 import { EditorialImage } from '../components/EditorialImage';
@@ -22,6 +23,7 @@ export function ProductDetailPage() {
   const { slug } = useParams();
   const product = getProductBySlug(slug);
   const { addItem, deliveryZoneId, setDeliveryZoneId, deliveryZone } = useCart();
+  const { language, t } = useLanguage();
 
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [selectedSize, setSelectedSize] = useState('');
@@ -44,22 +46,22 @@ export function ProductDetailPage() {
   }, [slug, product]);
 
   useDocumentTitle(
-    product ? `${product.name} – PALOWI` : 'Product Not Found – PALOWI',
-    product ? product.shortDescription : 'PALOWI streetwear garment details.'
+    product ? `${product.name} – PALOWI` : t('Product Not Found – PALOWI', 'Bidhaa Haijapatikana – PALOWI'),
+    product ? product.shortDescription : t('PALOWI streetwear garment details.', 'Maelezo ya vazi la PALOWI.')
   );
 
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center">
-        <p className="text-xs font-medium text-[#525252]">Item Unavailable</p>
+        <p className="text-xs font-medium text-[#525252]">{t('Item Unavailable', 'Bidhaa Haipatikani')}</p>
         <h1 className="font-display text-3xl font-bold mt-3">
-          Garment not found in catalogue
+          {t('Garment not found in catalogue', 'Vazi halijapatikana kwenye orodha')}
         </h1>
         <Link
           to="/shop"
           className="inline-block mt-6 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3"
         >
-          Return to Shop
+          {t('Return to Shop', 'Rudi Dukani')}
         </Link>
       </div>
     );
@@ -82,15 +84,21 @@ export function ProductDetailPage() {
     setTimeout(() => setAddedFeedback(false), 2000);
   };
 
+  const localizedDeliveryLabel =
+    deliveryZoneId === 'dar'
+      ? t('Dar es Salaam', 'Dar es Salaam')
+      : t('Outside Dar es Salaam', 'Nje ya Dar es Salaam');
+
   const whatsappDirectUrl = buildSingleItemWhatsAppUrl(
     product,
     selectedSize,
     selectedColor,
     quantity,
     {
-      label: deliveryZone.label,
+      label: localizedDeliveryLabel,
       feeTZS: deliveryZone.feeTZS,
-    }
+    },
+    language
   );
 
   const activeSlide = product.gallery[activeSlideIndex] || product.gallery[0];
@@ -103,7 +111,7 @@ export function ProductDetailPage() {
         className="flex flex-wrap items-center gap-2 text-xs text-[#525252] mb-8"
       >
         <Link to="/shop" className="hover:text-[#0a0a0a]">
-          Shop
+          {t('Shop', 'Duka')}
         </Link>
         <ChevronRight className="w-3.5 h-3.5 shrink-0" />
         <Link to="/collections" className="hover:text-[#0a0a0a]">
@@ -181,8 +189,16 @@ export function ProductDetailPage() {
           <div className="pb-6 border-b border-[#e4e4e0] space-y-3">
             <p className="text-xs text-[#525252]">
               {product.collectionName}
-              {product.editionNote ? ` · ${product.editionNote}` : ''}
-              {product.inStock ? ' · In Stock' : ''}
+              {product.editionNote
+                ? ` · ${
+                    product.editionNote === 'Available Now'
+                      ? t('Available Now', 'Inapatikana Sasa')
+                      : product.editionNote === 'Full Set'
+                        ? t('Full Set', 'Seti Kamili')
+                        : product.editionNote
+                  }`
+                : ''}
+              {product.inStock ? ` · ${t('In Stock', 'Inapatikana')}` : ''}
             </p>
 
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -201,10 +217,10 @@ export function ProductDetailPage() {
           {/* Color Selector */}
           <div className="py-5 border-b border-[#e4e4e0]">
             <div className="flex items-center justify-between mb-3 text-xs">
-              <span className="font-medium text-[#525252]">Colour</span>
+              <span className="font-medium text-[#525252]">{t('Colour', 'Rangi')}</span>
               <span className="font-medium text-[#0a0a0a]">{selectedColor}</span>
             </div>
-            <div className="flex flex-wrap gap-3" role="group" aria-label="Select colour">
+            <div className="flex flex-wrap gap-3" role="group" aria-label={t('Select colour', 'Chagua rangi')}>
               {product.colors.map((color) => {
                 const isSelected = selectedColor === color.name;
                 return (
@@ -233,14 +249,16 @@ export function ProductDetailPage() {
           {/* Size Selector */}
           <div className="py-5 border-b border-[#e4e4e0]">
             <div className="flex items-center justify-between mb-3 text-xs">
-              <span className="font-medium text-[#525252]">Size</span>
+              <span className="font-medium text-[#525252]">{t('Size', 'Saizi')}</span>
               <button
                 type="button"
                 onClick={() => setShowSizeGuide((prev) => !prev)}
                 className="inline-flex items-center gap-1.5 font-medium text-[#0a0a0a] underline underline-offset-4"
               >
                 <Ruler className="w-3.5 h-3.5" />
-                {showSizeGuide ? 'Hide Size Guide' : 'Size Guide'}
+                {showSizeGuide
+                  ? t('Hide Size Guide', 'Ficha Mwongozo wa Saizi')
+                  : t('Size Guide', 'Mwongozo wa Saizi')}
               </button>
             </div>
 
@@ -268,12 +286,12 @@ export function ProductDetailPage() {
             {showSizeGuide && (
               <div className="mt-4 p-4 bg-[#f7f7f5] border border-[#e4e4e0] text-xs space-y-2">
                 <p className="font-medium text-[#0a0a0a]">
-                  PALOWI Boxy Streetwear Fit (cm)
+                  {t('PALOWI Boxy Streetwear Fit (cm)', 'Vipimo vya Mavazi ya PALOWI (cm)')}
                 </p>
                 <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px] tabular-nums text-[#525252]">
-                  <span>Size</span>
-                  <span>Chest</span>
-                  <span>Length</span>
+                  <span>{t('Size', 'Saizi')}</span>
+                  <span>{t('Chest', 'Kifua')}</span>
+                  <span>{t('Length', 'Urefu')}</span>
                   <span>S</span>
                   <span>112 cm</span>
                   <span>69 cm</span>
@@ -297,12 +315,12 @@ export function ProductDetailPage() {
           {/* Quantity, Delivery Zone & Action Buttons */}
           <div className="py-6 space-y-5">
             <div className="flex items-center gap-4">
-              <span className="text-xs font-medium text-[#525252]">Quantity</span>
+              <span className="text-xs font-medium text-[#525252]">{t('Quantity', 'Idadi')}</span>
               <div className="inline-flex items-center border border-[#e4e4e0]">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
+                  aria-label={t('Decrease quantity', 'Punguza idadi')}
                   className="p-2.5 hover:bg-[#f7f7f5] transition-colors"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -313,7 +331,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="Increase quantity"
+                  aria-label={t('Increase quantity', 'Ongeza idadi')}
                   className="p-2.5 hover:bg-[#f7f7f5] transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -323,7 +341,7 @@ export function ProductDetailPage() {
 
             <div>
               <div className="flex items-center justify-between mb-2 text-xs">
-                <span className="font-medium text-[#525252]">Delivery Zone</span>
+                <span className="font-medium text-[#525252]">{t('Delivery Zone', 'Eneo la Usafirishaji')}</span>
                 <span className="font-mono text-[#0a0a0a] tabular-nums">
                   +{formatTZS(deliveryZone.feeTZS)}
                 </span>
@@ -331,10 +349,14 @@ export function ProductDetailPage() {
               <div
                 className="grid grid-cols-2 gap-2"
                 role="group"
-                aria-label="Select delivery zone"
+                aria-label={t('Select delivery zone', 'Chagua eneo la usafirishaji')}
               >
                 {brandConfig.deliveryZones.map((zone) => {
                   const isSelected = deliveryZoneId === zone.id;
+                  const shortZoneLabel =
+                    zone.id === 'dar'
+                      ? t('Dar es Salaam', 'Dar es Salaam')
+                      : t('Outside Dar', 'Nje ya Dar');
                   return (
                     <button
                       key={zone.id}
@@ -347,7 +369,7 @@ export function ProductDetailPage() {
                           : 'bg-white text-[#0a0a0a] border-[#e4e4e0] hover:border-[#0a0a0a]'
                       }`}
                     >
-                      <span className="block text-xs font-medium">{zone.shortLabel}</span>
+                      <span className="block text-xs font-medium">{shortZoneLabel}</span>
                       <span
                         className={`block font-mono text-[11px] tabular-nums mt-0.5 ${
                           isSelected ? 'text-neutral-300' : 'text-[#525252]'
@@ -369,10 +391,10 @@ export function ProductDetailPage() {
               >
                 {addedFeedback ? (
                   <>
-                    <Check className="w-4 h-4" /> Added to Bag
+                    <Check className="w-4 h-4" /> {t('Added to Bag', 'Imeongezwa Kwenye Mkoba')}
                   </>
                 ) : (
-                  'Add to Bag'
+                  t('Add to Bag', 'Weka Kwenye Mkoba')
                 )}
               </button>
 
@@ -383,7 +405,7 @@ export function ProductDetailPage() {
                 className="flex items-center justify-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium py-4 px-5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
-                WhatsApp Order
+                {t('WhatsApp Order', 'Agiza WhatsApp')}
               </a>
             </div>
           </div>
@@ -397,7 +419,7 @@ export function ProductDetailPage() {
                 aria-expanded={openSection === 'notes'}
                 className="w-full py-4 flex items-center justify-between text-left text-xs font-semibold text-[#0a0a0a]"
               >
-                <span>Editorial Notes</span>
+                <span>{t('Editorial Notes', 'Maelezo ya Vazi')}</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${
                     openSection === 'notes' ? 'rotate-180' : ''
@@ -418,7 +440,7 @@ export function ProductDetailPage() {
                 aria-expanded={openSection === 'specs'}
                 className="w-full py-4 flex items-center justify-between text-left text-xs font-semibold text-[#0a0a0a]"
               >
-                <span>Fabric &amp; Construction</span>
+                <span>{t('Fabric & Construction', 'Kitambaa na Ushonaji')}</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${
                     openSection === 'specs' ? 'rotate-180' : ''
@@ -446,7 +468,7 @@ export function ProductDetailPage() {
                 aria-expanded={openSection === 'delivery'}
                 className="w-full py-4 flex items-center justify-between text-left text-xs font-semibold text-[#0a0a0a]"
               >
-                <span>Delivery &amp; Studio Confirmation</span>
+                <span>{t('Delivery & Studio Confirmation', 'Usafirishaji & Uthibitisho wa Studio')}</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${
                     openSection === 'delivery' ? 'rotate-180' : ''
@@ -455,12 +477,14 @@ export function ProductDetailPage() {
               </button>
               {openSection === 'delivery' && (
                 <p className="pb-4 text-sm text-[#525252] leading-relaxed">
-                  Every order is personally confirmed by the PALOWI studio via WhatsApp
-                  prior to dispatch. Delivery is{' '}
-                  <strong className="text-[#0a0a0a]">TZS 3,000</strong> around Dar es
-                  Salaam (same-day or next-day rider) and{' '}
-                  <strong className="text-[#0a0a0a]">TZS 10,000</strong> outside Dar es
-                  Salaam via regional courier dispatch.
+                  {t(
+                    'Every order is personally confirmed by the PALOWI studio via WhatsApp prior to dispatch. Delivery is ',
+                    'Kila oda inathibitishwa moja kwa moja na studio ya PALOWI kupitia WhatsApp kabla ya kutumwa. Usafirishaji ni '
+                  )}
+                  <strong className="text-[#0a0a0a]">TZS 3,000</strong>{' '}
+                  {t('around Dar es Salaam (same-day or next-day rider) and ', 'ndani ya Dar es Salaam (siku hiyohiyo au inayofuata) na ')}
+                  <strong className="text-[#0a0a0a]">TZS 10,000</strong>{' '}
+                  {t('outside Dar es Salaam via regional courier dispatch.', 'nje ya Dar es Salaam kupitia mabasi au wakala wa usafirishaji mikoani.')}
                 </p>
               )}
             </div>
@@ -472,13 +496,13 @@ export function ProductDetailPage() {
       <section className="mt-20 pt-14 border-t border-[#e4e4e0]">
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-display text-2xl sm:text-3xl font-bold">
-            Complete the Uniform
+            {t('Complete the Uniform', 'Kamilisha Muonekano')}
           </h2>
           <Link
             to="/shop"
             className="text-xs font-medium text-[#0a0a0a] hover:underline underline-offset-4 whitespace-nowrap"
           >
-            View All
+            {t('View All', 'Tazama Zote')}
           </Link>
         </div>
 

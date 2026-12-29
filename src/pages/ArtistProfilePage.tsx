@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { brandConfig } from '../data/brandConfig';
 import { getArtistBySlug } from '../data/roster';
+import { useLanguage } from '../context/LanguageContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EditorialImage } from '../components/EditorialImage';
 import { WaveformMark } from '../components/WaveformMark';
@@ -18,32 +19,40 @@ import { WaveformMark } from '../components/WaveformMark';
 export function ArtistProfilePage() {
   const { slug } = useParams();
   const artist = getArtistBySlug(slug);
+  const { isSw, t } = useLanguage();
   const [bioMode, setBioMode] = useState<'official' | 'short'>('official');
 
   useDocumentTitle(
     artist
-      ? `${artist.stageName} – PALOWI Artist Profile & EPK`
-      : 'Artist Not Found – PALOWI',
-    artist ? artist.oneLineIntro : 'PALOWI official artist roster profile.'
+      ? t(
+          `${artist.stageName} – PALOWI Artist Profile & EPK`,
+          `${artist.stageName} – Wasifu wa Msanii PALOWI`
+        )
+      : t('Artist Not Found – PALOWI', 'Msanii Hajapatikana – PALOWI'),
+    artist ? artist.oneLineIntro : t('PALOWI official artist roster profile.', 'Wasifu rasmi wa msanii wa PALOWI.')
   );
 
   if (!artist) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-28 text-center">
-        <p className="text-xs font-medium text-[#525252]">PALOWI Roster</p>
-        <h1 className="font-display text-3xl font-bold mt-3">Artist profile not found</h1>
+        <p className="text-xs font-medium text-[#525252]">{t('PALOWI Roster', 'Orodha ya PALOWI')}</p>
+        <h1 className="font-display text-3xl font-bold mt-3">
+          {t('Artist profile not found', 'Wasifu wa msanii haujapatikana')}
+        </h1>
         <Link
           to="/ecosystem"
           className="inline-block mt-6 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3"
         >
-          Back to Ecosystem
+          {t('Back to Ecosystem', 'Rudi Kwenye Mfumo')}
         </Link>
       </div>
     );
   }
 
   const bookingWhatsAppUrl = `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodeURIComponent(
-    `Hello PALOWI Management,\n\nI am reaching out regarding ${artist.stageName} (${artist.fullName}) for bookings, media, or collaborations.`
+    isSw
+      ? `Habari Usimamizi wa PALOWI,\n\nNinawasiliana kuhusu ${artist.stageName} (${artist.fullName}) kwa ajili ya bookings, habari, au ushirikiano.`
+      : `Hello PALOWI Management,\n\nI am reaching out regarding ${artist.stageName} (${artist.fullName}) for bookings, media, or collaborations.`
   )}`;
 
   return (
@@ -56,7 +65,7 @@ export function ArtistProfilePage() {
             className="inline-flex items-center gap-2 text-xs font-medium text-[#525252] hover:text-[#0a0a0a] mb-8"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Back to PALOWI Ecosystem
+            {t('Back to PALOWI Ecosystem', 'Rudi Kwenye Mfumo wa PALOWI')}
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -103,7 +112,7 @@ export function ArtistProfilePage() {
                     className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
                   >
                     <Music className="w-4 h-4" />
-                    Listen to KUTA on {artist.contact.musicPlatform}
+                    {t(`Listen to KUTA on ${artist.contact.musicPlatform}`, `Sikiliza KUTA kwenye ${artist.contact.musicPlatform}`)}
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                   <a
@@ -120,7 +129,7 @@ export function ArtistProfilePage() {
                     className="inline-flex items-center gap-2 border border-[#e4e4e0] text-[#0a0a0a] text-xs font-medium px-5 py-3.5 hover:border-[#0a0a0a] transition-colors whitespace-nowrap"
                   >
                     <Mail className="w-4 h-4" />
-                    Press &amp; Bookings
+                    {t('Press & Bookings', 'Habari & Bookings')}
                   </a>
                 </div>
               </div>
@@ -128,19 +137,19 @@ export function ArtistProfilePage() {
               {/* Quick Specification Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#e4e4e0]">
                 <div>
-                  <p className="text-xs text-[#525252]">Profession</p>
+                  <p className="text-xs text-[#525252]">{t('Profession', 'Taaluma')}</p>
                   <p className="text-sm font-semibold text-[#0a0a0a] mt-1">
                     {artist.role}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#525252]">Core Identity</p>
+                  <p className="text-xs text-[#525252]">{t('Core Identity', 'Utambulisho Mkuu')}</p>
                   <p className="text-sm font-semibold text-[#0a0a0a] mt-1">
                     {artist.coreIdentity}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#525252]">Primary Market</p>
+                  <p className="text-xs text-[#525252]">{t('Primary Market', 'Soko Kuu')}</p>
                   <p className="text-sm font-semibold text-[#0a0a0a] mt-1">
                     {artist.primaryMarket}
                   </p>
@@ -157,10 +166,10 @@ export function ArtistProfilePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0a0a0a]/15 pb-4">
               <h2 className="font-display text-2xl sm:text-3xl font-bold">
-                Artist Biography
+                {t('Artist Biography', 'Wasifu wa Msanii')}
               </h2>
 
-              <div className="inline-flex border border-[#0a0a0a]/20 bg-white p-0.5" role="group" aria-label="Biography format">
+              <div className="inline-flex border border-[#0a0a0a]/20 bg-white p-0.5" role="group" aria-label={t('Biography format', 'Muundo wa wasifu')}>
                 <button
                   type="button"
                   aria-pressed={bioMode === 'official'}
@@ -171,7 +180,7 @@ export function ArtistProfilePage() {
                       : 'text-[#525252] hover:text-[#0a0a0a]'
                   }`}
                 >
-                  Official Bio
+                  {t('Official Bio', 'Wasifu Rasmi')}
                 </button>
                 <button
                   type="button"
@@ -183,7 +192,7 @@ export function ArtistProfilePage() {
                       : 'text-[#525252] hover:text-[#0a0a0a]'
                   }`}
                 >
-                  Short Bio
+                  {t('Short Bio', 'Wasifu Mfupi')}
                 </button>
               </div>
             </div>
@@ -199,7 +208,7 @@ export function ArtistProfilePage() {
             )}
 
             <div className="bg-white border border-[#e4e4e0] p-6 space-y-2">
-              <p className="text-xs font-semibold text-[#826528]">Audience Promise</p>
+              <p className="text-xs font-semibold text-[#826528]">{t('Audience Promise', 'Ahadi kwa Wasikilizaji')}</p>
               <p className="text-sm text-[#0a0a0a] leading-relaxed">
                 {artist.audiencePromise}
               </p>
@@ -209,14 +218,14 @@ export function ArtistProfilePage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-[#e4e4e0] p-7 space-y-5">
               <div>
-                <p className="text-xs font-medium text-[#525252]">Creative Purpose</p>
+                <p className="text-xs font-medium text-[#525252]">{t('Creative Purpose', 'Dhumuni la Sanaa')}</p>
                 <p className="text-sm text-[#0a0a0a] leading-relaxed mt-1.5">
                   {artist.creativePurpose}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[#e4e4e0]">
-                <p className="text-xs font-medium text-[#525252] mb-2.5">Core Themes</p>
+                <p className="text-xs font-medium text-[#525252] mb-2.5">{t('Core Themes', 'Mada Kuu')}</p>
                 <ul className="space-y-1.5 text-sm text-[#0a0a0a]">
                   {artist.coreThemes.map((theme) => (
                     <li key={theme} className="flex items-start gap-2">
@@ -231,7 +240,7 @@ export function ArtistProfilePage() {
 
               <div className="pt-4 border-t border-[#e4e4e0]">
                 <p className="text-xs font-medium text-[#525252] mb-2">
-                  Artistic Values
+                  {t('Artistic Values', 'Maadili ya Kisanaa')}
                 </p>
                 <p className="text-sm text-[#0a0a0a] leading-relaxed">
                   {artist.artisticValues.join(' · ')}
@@ -246,9 +255,9 @@ export function ArtistProfilePage() {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 space-y-16">
         <div>
           <div className="max-w-2xl pb-8 border-b border-[#e4e4e0]">
-            <p className="text-xs font-medium text-[#525252]">Discography &amp; Roadmap</p>
+            <p className="text-xs font-medium text-[#525252]">{t('Discography & Roadmap', 'Kazi za Muziki & Mwelekeo')}</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2">
-              Projects &amp; Narrative Arc
+              {t('Projects & Narrative Arc', 'Miradi & Hadithi ya Muziki')}
             </h2>
           </div>
 
@@ -295,7 +304,7 @@ export function ArtistProfilePage() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 bg-[#0a0a0a] text-white text-xs font-medium px-4 py-2.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
                     >
-                      Stream on Audiomack <ArrowUpRight className="w-3.5 h-3.5" />
+                      {t('Stream on Audiomack', 'Sikiliza Audiomack')} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
                 </div>
@@ -309,11 +318,13 @@ export function ArtistProfilePage() {
           <div className="lg:col-span-7 space-y-5">
             <div>
               <h3 className="font-display text-2xl font-bold">
-                Selected Working Catalogue
+                {t('Selected Working Catalogue', 'Orodha Teule ya Kazi')}
               </h3>
               <p className="text-xs text-[#525252] mt-1">
-                Working release credits listed for industry reference prior to final
-                distributor verification.
+                {t(
+                  'Working release credits listed for industry reference prior to final distributor verification.',
+                  'Taarifa za nyimbo za awali kwa kumbukumbu za tasnia kabla ya uthibitisho wa mwisho wa msambazaji.'
+                )}
               </p>
             </div>
 
@@ -345,23 +356,23 @@ export function ArtistProfilePage() {
                 accentColor="#b8964c"
               />
               <h3 className="font-display text-2xl font-bold">
-                Sound &amp; Creative Direction
+                {t('Sound & Creative Direction', 'Mwelekeo wa Sauti & Ubunifu')}
               </h3>
               <div className="space-y-3 text-sm text-neutral-300 leading-relaxed">
                 <p>
-                  <strong className="text-white">Genre:</strong>{' '}
+                  <strong className="text-white">{t('Genre:', 'Aina:')}</strong>{' '}
                   {artist.soundDirection.genre} ({artist.soundDirection.direction})
                 </p>
                 <p>
-                  <strong className="text-white">Sonic Palette:</strong>{' '}
+                  <strong className="text-white">{t('Sonic Palette:', 'Sauti Kuu:')}</strong>{' '}
                   {artist.soundDirection.sonicElements}
                 </p>
                 <p>
-                  <strong className="text-white">Cultural Context:</strong>{' '}
+                  <strong className="text-white">{t('Cultural Context:', 'Muktadha wa Utamaduni:')}</strong>{' '}
                   {artist.soundDirection.languageContext}
                 </p>
                 <p>
-                  <strong className="text-white">Creative Study References:</strong>{' '}
+                  <strong className="text-white">{t('Creative Study References:', 'Marejeo ya Kisanaa:')}</strong>{' '}
                   {artist.soundDirection.influences.join(', ')}
                 </p>
               </div>
@@ -374,9 +385,11 @@ export function ArtistProfilePage() {
       <section className="bg-[#f7f7f5] border-t border-[#e4e4e0]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-xs font-medium text-[#525252]">Artist Positioning</p>
+            <p className="text-xs font-medium text-[#525252]">
+              {t('Artist Positioning', 'Msimamo wa Msanii')}
+            </p>
             <h2 className="font-display text-3xl font-bold">
-              What Distinguishes Shakil G.I.G
+              {t('What Distinguishes Shakil G.I.G', 'Kinachomtofautisha Shakil G.I.G')}
             </h2>
             <div className="space-y-4">
               {artist.positioningPillars.map((pillar, idx) => (
@@ -401,10 +414,10 @@ export function ArtistProfilePage() {
           <div className="lg:col-span-6 bg-white border border-[#e4e4e0] p-8 flex flex-col justify-between space-y-8">
             <div className="space-y-5">
               <p className="text-xs font-medium text-[#826528]">
-                Press, Bookings &amp; Partnerships
+                {t('Press, Bookings & Partnerships', 'Habari, Bookings & Ushirikiano')}
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold">
-                Professional Opportunities
+                {t('Professional Opportunities', 'Fursa za Kikazi')}
               </h2>
               <ul className="space-y-2.5 text-sm text-[#525252]">
                 {artist.opportunities.map((opp) => (
@@ -417,15 +430,17 @@ export function ArtistProfilePage() {
                 ))}
               </ul>
               <p className="text-xs text-[#525252] pt-2 leading-relaxed">
-                All collaborations, performances, and partnerships are subject to mutual
-                agreement and formal confirmation.
+                {t(
+                  'All collaborations, performances, and partnerships are subject to mutual agreement and formal confirmation.',
+                  'Ushirikiano wote, maonyesho, na mikataba vinategemea makubaliano ya pande zote mbili na uthibitisho rasmi.'
+                )}
               </p>
             </div>
 
             <div className="pt-6 border-t border-[#e4e4e0] space-y-4">
               <div className="text-xs text-[#525252] space-y-1">
                 <p>
-                  <strong className="text-[#0a0a0a]">Official Email:</strong>{' '}
+                  <strong className="text-[#0a0a0a]">{t('Official Email:', 'Barua Pepe Rasmi:')}</strong>{' '}
                   {artist.contact.email}
                 </p>
                 <p>
@@ -441,7 +456,7 @@ export function ArtistProfilePage() {
                   className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white text-xs font-medium px-6 py-3.5 hover:bg-neutral-800 transition-colors whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4" />
-                  Email Artist Desk
+                  {t('Email Artist Desk', 'Tuma Barua Pepe')}
                 </a>
                 <a
                   href={bookingWhatsAppUrl}
@@ -450,7 +465,7 @@ export function ArtistProfilePage() {
                   className="inline-flex items-center gap-2 border border-[#0a0a0a] text-[#0a0a0a] text-xs font-medium px-6 py-3.5 hover:bg-[#f7f7f5] transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Management
+                  {t('WhatsApp Management', 'WhatsApp Usimamizi')}
                 </a>
               </div>
             </div>

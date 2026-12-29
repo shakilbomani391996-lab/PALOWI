@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0a0a0a;
-  --color-chalk: #f7f7f5;
+  --color-obsidian: #050506;
+  --color-ink: #0a0a0a;
+  --color-chalk: #f5f5f7;
   --color-cream: #f5f2eb;
+  --color-electric: #0047ff;
+  --color-electric-bright: #5c8dff;
   --color-gold: #b8964c;
   --color-earth: #3e4537;
-  --color-ash: #e4e4e0;
-  --color-graphite: #525252;
+  --color-ash: #e4e4e7;
+  --color-graphite: #4a4a52;
   --font-display: "Archivo", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -27,11 +30,12 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-obsidian);
+    outline: 2px solid var(--color-electric);
     outline-offset: 2px;
   }
 }
@@ -41,14 +45,14 @@
 }
 
 .home-hero-scrim {
-  background: linear-gradient(180deg, transparent 42%, rgb(21 21 21 / 0.65) 76%, #151515);
+  background: linear-gradient(180deg, rgb(5 5 6 / 0.18) 0%, rgb(5 5 6 / 0.45) 48%, rgb(5 5 6 / 0.88) 82%, #050506 100%);
 }
 
 @media (min-width: 64rem) {
   .home-hero-scrim {
     background:
-      linear-gradient(0deg, #151515 4%, rgb(21 21 21 / 0.84) 15%, transparent 50%),
-      linear-gradient(90deg, #151515 36%, rgb(21 21 21 / 0.9) 45%, rgb(21 21 21 / 0.25) 67%, transparent 82%);
+      linear-gradient(0deg, #050506 4%, rgb(5 5 6 / 0.82) 18%, transparent 52%),
+      linear-gradient(90deg, #050506 34%, rgb(5 5 6 / 0.92) 45%, rgb(5 5 6 / 0.28) 68%, transparent 86%);
   }
 }
 
@@ -56,11 +60,30 @@
   .home-hero-slide-enter {
     animation: home-hero-slide-in 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  .editorial-fade-up {
+    animation: editorial-fade-up 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 @keyframes home-hero-slide-in {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes editorial-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

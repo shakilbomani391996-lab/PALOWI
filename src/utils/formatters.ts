@@ -1,4 +1,5 @@
 import { brandConfig } from '../data/brandConfig';
+import type { Language } from '../context/LanguageContext';
 
 export interface OrderLineItem {
   name: string;
@@ -20,14 +21,23 @@ export function formatTZS(amount: number): string {
 export function buildWhatsAppOrderUrl(
   items: OrderLineItem[],
   deliveryNote = '',
-  deliveryOption?: DeliveryOption
+  deliveryOption?: DeliveryOption,
+  language: Language = 'en'
 ): string {
-  const lines: string[] = [
-    `*NEW ORDER — ${brandConfig.name} STUDIO*`,
-    `(${brandConfig.sloganPrimary})`,
-    '',
-    '*Order Items:*',
-  ];
+  const isSw = language === 'sw';
+  const lines: string[] = isSw
+    ? [
+        `*ODA MPYA — STUDIO YA ${brandConfig.name}*`,
+        `(${brandConfig.sloganPrimary})`,
+        '',
+        '*Bidhaa Zilizochaguliwa:*',
+      ]
+    : [
+        `*NEW ORDER — ${brandConfig.name} STUDIO*`,
+        `(${brandConfig.sloganPrimary})`,
+        '',
+        '*Order Items:*',
+      ];
 
   let subtotal = 0;
 
@@ -35,7 +45,9 @@ export function buildWhatsAppOrderUrl(
     const lineTotal = item.priceTZS * item.quantity;
     subtotal += lineTotal;
     lines.push(
-      `${index + 1}. ${item.name} — Size: ${item.size} | Colour: ${item.color} | Qty: ${item.quantity} (${formatTZS(lineTotal)})`
+      isSw
+        ? `${index + 1}. ${item.name} — Saizi: ${item.size} | Rangi: ${item.color} | Idadi: ${item.quantity} (${formatTZS(lineTotal)})`
+        : `${index + 1}. ${item.name} — Size: ${item.size} | Colour: ${item.color} | Qty: ${item.quantity} (${formatTZS(lineTotal)})`
     );
   });
 
@@ -43,22 +55,34 @@ export function buildWhatsAppOrderUrl(
   const total = subtotal + deliveryFee;
 
   lines.push('');
-  lines.push(`*Subtotal:* ${formatTZS(subtotal)}`);
+  lines.push(isSw ? `*Jumla Ndogo:* ${formatTZS(subtotal)}` : `*Subtotal:* ${formatTZS(subtotal)}`);
 
   if (deliveryOption) {
     lines.push(
-      `*Delivery (${deliveryOption.label}):* ${formatTZS(deliveryOption.feeTZS)}`
+      isSw
+        ? `*Usafirishaji (${deliveryOption.label}):* ${formatTZS(deliveryOption.feeTZS)}`
+        : `*Delivery (${deliveryOption.label}):* ${formatTZS(deliveryOption.feeTZS)}`
     );
   }
 
-  lines.push(`*Estimated Total:* ${formatTZS(total)}`);
+  lines.push(
+    isSw ? `*Makadirio ya Jumla:* ${formatTZS(total)}` : `*Estimated Total:* ${formatTZS(total)}`
+  );
 
   if (deliveryNote.trim()) {
-    lines.push(`*Delivery / Location Note:* ${deliveryNote.trim()}`);
+    lines.push(
+      isSw
+        ? `*Eneo / Maelezo ya Uwasilishaji:* ${deliveryNote.trim()}`
+        : `*Delivery / Location Note:* ${deliveryNote.trim()}`
+    );
   }
 
   lines.push('');
-  lines.push('Please confirm availability and delivery arrangements. JIVIKE UPALOWI.');
+  lines.push(
+    isSw
+      ? 'Tafadhali thibitisha upatikanaji na utaratibu wa usafirishaji. JIVIKE UPALOWI.'
+      : 'Please confirm availability and delivery arrangements. JIVIKE UPALOWI.'
+  );
 
   const encodedText = encodeURIComponent(lines.join('\n'));
   return `https://wa.me/${brandConfig.contact.whatsappNumber}?text=${encodedText}`;
@@ -69,7 +93,8 @@ export function buildSingleItemWhatsAppUrl(
   size: string,
   color: string,
   quantity = 1,
-  deliveryOption?: DeliveryOption
+  deliveryOption?: DeliveryOption,
+  language: Language = 'en'
 ): string {
   return buildWhatsAppOrderUrl(
     [
@@ -82,6 +107,7 @@ export function buildSingleItemWhatsAppUrl(
       },
     ],
     '',
-    deliveryOption
+    deliveryOption,
+    language
   );
 }
